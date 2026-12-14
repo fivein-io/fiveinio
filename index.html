@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>fiveinio · Yazılım geliştirme</title>
+  <meta name="description" content="fiveinio, beş arkadaşın kurduğu yazılım geliştirme şirketi. Web, mobil ve özel yazılım çözümleri.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Logo parçaları: sayfada <use href="#mark"> ile tekrar kullanılır -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="mark" viewBox="115 413 202 194">
+      <path d="M135 475 L207 428 M228 428 L298 475 M303 500 L277 577 M257 592 L175 592 M155 577 L130 500"
+            fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round"/>
+      <circle cx="216" cy="518" r="22" fill="#e8590c"/>
+    </symbol>
+  </svg>
+
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="fiveinio ana sayfa">
+        <svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>
+        <span class="wordmark">fivein<b>io</b></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav" aria-label="Menüyü aç">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="nav">
+        <a href="#hizmetler">Hizmetler</a>
+        <a href="#surec">Süreç</a>
+        <a href="#ekip">Ekip</a>
+        <a href="#iletisim" class="btn btn-small">İletişim</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">Yazılım geliştirme şirketi</p>
+          <h1>Beş kişi.<br>Tek çekirdek.<br><span class="accent">Sağlam yazılım.</span></h1>
+          <p class="lead">fiveinio olarak fikrinizi analizden yayına kadar birlikte hayata geçiriyoruz. Web, mobil ve işinize özel yazılımlar geliştiriyoruz.</p>
+          <div class="actions">
+            <a href="#iletisim" class="btn">Projenizi anlatın</a>
+            <a href="#ekip" class="btn btn-ghost">Ekiple tanışın</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <!-- Her kenar bir ekip üyesini temsil eder (data-member) -->
+          <svg class="pentagon" viewBox="100 398 232 224" role="img" aria-label="Beş kenarlı fiveinio logosu">
+            <line class="side" data-member="0" x1="135" y1="475" x2="207" y2="428"/>
+            <line class="side" data-member="1" x1="228" y1="428" x2="298" y2="475"/>
+            <line class="side" data-member="2" x1="303" y1="500" x2="277" y2="577"/>
+            <line class="side" data-member="3" x1="257" y1="592" x2="175" y2="592"/>
+            <line class="side" data-member="4" x1="155" y1="577" x2="130" y2="500"/>
+            <circle class="core" cx="216" cy="518" r="22"/>
+          </svg>
+          <p class="pentagon-caption" id="pentagonCaption">Bir kenarın üzerine gelin</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="hizmetler">
+      <div class="container">
+        <p class="eyebrow">Hizmetler</p>
+        <h2>Neler geliştiriyoruz?</h2>
+        <div class="grid grid-services">
+          <article class="card reveal">
+            <span class="card-no">01</span>
+            <h3>Web uygulamaları</h3>
+            <p>Kurumsal siteler, yönetim panelleri ve tarayıcıda çalışan, hızlı ve her ekrana uyumlu uygulamalar.</p>
+          </article>
+          <article class="card reveal">
+            <span class="card-no">02</span>
+            <h3>Mobil uygulamalar</h3>
+            <p>iOS ve Android için kullanımı kolay, bakımı sürdürülebilir uygulamalar.</p>
+          </article>
+          <article class="card reveal">
+            <span class="card-no">03</span>
+            <h3>Özel yazılım</h3>
+            <p>Hazır paketlerin yetmediği yerde, iş akışınıza göre tasarlanan çözümler.</p>
+          </article>
+          <article class="card reveal">
+            <span class="card-no">04</span>
+            <h3>API ve entegrasyon</h3>
+            <p>Sistemlerinizi birbirine bağlayan servisler ve üçüncü taraf entegrasyonları.</p>
+          </article>
+          <article class="card reveal">
+            <span class="card-no">05</span>
+            <h3>Arayüz tasarımı</h3>
+            <p>Kullanıcıyı merkeze alan, sade ve tutarlı arayüz ve deneyim tasarımı.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="surec">
+      <div class="container">
+        <p class="eyebrow">Süreç</p>
+        <h2>Nasıl çalışıyoruz?</h2>
+        <ol class="steps">
+          <li class="reveal"><h3>Keşif</h3><p>İhtiyacı ve hedefi dinliyor, kapsamı birlikte netleştiriyoruz.</p></li>
+          <li class="reveal"><h3>Tasarım</h3><p>Ekranları ve mimariyi kod yazmadan önce görünür hale getiriyoruz.</p></li>
+          <li class="reveal"><h3>Geliştirme</h3><p>Kısa adımlarla ilerliyor, çalışan sürümü düzenli olarak paylaşıyoruz.</p></li>
+          <li class="reveal"><h3>Yayın ve destek</h3><p>Yayına alıyor, sonrasında bakım ve geliştirmeye devam ediyoruz.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="ekip">
+      <div class="container">
+        <p class="eyebrow">Ekip</p>
+        <h2>Beş kurucu, beş kenar</h2>
+        <p class="section-lead">Her birimiz bir kenarız; aradaki boşluklar bireyselliğimiz, bütün ise fiveinio.</p>
+        <!-- Kartlar js/main.js içindeki "team" listesinden oluşturulur -->
+        <div class="grid grid-team" id="teamGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-contact" id="iletisim">
+      <div class="container contact">
+        <div>
+          <p class="eyebrow">İletişim</p>
+          <h2>Bir fikriniz mi var?</h2>
+          <p class="section-lead">Kısaca anlatın, nasıl hayata geçirebileceğimizi konuşalım.</p>
+          <p><a class="mail" id="mailLink" href="#"></a></p>
+        </div>
+
+        <form class="form" id="contactForm" novalidate>
+          <label>Adınız
+            <input type="text" name="name" autocomplete="name" required>
+          </label>
+          <label>E-posta
+            <input type="email" name="email" autocomplete="email" required>
+          </label>
+          <label>Mesajınız
+            <textarea name="message" rows="5" required></textarea>
+          </label>
+          <button type="submit" class="btn">Gönder</button>
+          <p class="form-status" id="formStatus" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="brand">
+        <svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>
+        <span class="wordmark">fivein<b>io</b></span>
+      </span>
+      <p>© <span id="year"></span> fiveinio. Tüm hakları saklıdır.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
