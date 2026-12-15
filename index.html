@@ -12,6 +12,9 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <div class="preloader" aria-hidden="true">
+    <div class="wordmark"><span>f</span><span>i</span><span>v</span><span>e</span><span>i</span><span>n</span><b>i</b><b>o</b></div>
+  </div>
 
   <!-- Logo parçaları: sayfada <use href="#mark"> ile tekrar kullanılır -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -59,11 +62,13 @@
         <div class="hero-visual">
           <!-- Her kenar bir ekip üyesini temsil eder (data-member) -->
           <svg class="pentagon" viewBox="100 398 232 224" role="img" aria-label="Beş kenarlı fiveinio logosu">
-            <line class="side" data-member="0" x1="135" y1="475" x2="207" y2="428"/>
-            <line class="side" data-member="1" x1="228" y1="428" x2="298" y2="475"/>
-            <line class="side" data-member="2" x1="303" y1="500" x2="277" y2="577"/>
-            <line class="side" data-member="3" x1="257" y1="592" x2="175" y2="592"/>
-            <line class="side" data-member="4" x1="155" y1="577" x2="130" y2="500"/>
+            <g class="orbit">
+              <line class="side" data-member="0" x1="135" y1="475" x2="207" y2="428"/>
+              <line class="side" data-member="1" x1="228" y1="428" x2="298" y2="475"/>
+              <line class="side" data-member="2" x1="303" y1="500" x2="277" y2="577"/>
+              <line class="side" data-member="3" x1="257" y1="592" x2="175" y2="592"/>
+              <line class="side" data-member="4" x1="155" y1="577" x2="130" y2="500"/>
+            </g>
             <circle class="core" cx="216" cy="518" r="22"/>
           </svg>
           <p class="pentagon-caption" id="pentagonCaption">Bir kenarın üzerine gelin</p>
