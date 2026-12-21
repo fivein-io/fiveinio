@@ -46,7 +46,7 @@ for (const english of [false,true]) {
           ${t(faqTR,faqEN).map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('\n')}</div>
       </div>
     </section>`;
-  const cta = `<a href="#iletisim" class="btn">${t('Projenizi konuşalım','Discuss your project')} ${arrow}</a>`;
+  const cta = `<a href="#iletisim" class="btn"><canvas aria-hidden="true"></canvas>${t('Projenizi konuşalım','Discuss your project')} ${arrow}</a>`;
   const planner = `<button type="button" class="outline plan" id="startPlan" hidden>${t('Teklif talebi hazırla','Plan a project')} ${arrow}</button>`;
   const footer = `<nav class="footlinks"><a href="${route(9)}">${t('Hakkımızda','About')}</a><a href="${home}#sss">${t('SSS','FAQ')}</a>${privacy}<a href="${home}#iletisim">${contact}</a></nav>`;
 
@@ -101,7 +101,9 @@ for (const english of [false,true]) {
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image:alt" content="${alt}">
   <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph})}</script>`}`;
-    const language=`<a class="language" lang="${t('en','tr')}" aria-label="${t('English','Türkçe')}" href="${pathFor(!english,i)}">${t('EN','TR')}</a>`;
+    const current = `<span aria-current="true">${t('TR','EN')}</span>`;
+    const alternate = `<a class="language" lang="${t('en','tr')}" aria-label="${t('English','Türkçe')}" href="${pathFor(!english,i)}">${t('EN','TR')}</a>`;
+    const language = `<div class="languages">${english ? alternate + current : current + alternate}</div>`;
     const extra=i===-1?'<script defer src="/assets/js/planner.js"></script>':'';
     const fields={lang,head,home,language,nav,cta,planner,more,privacy,footer,extra};
     let html=template;
