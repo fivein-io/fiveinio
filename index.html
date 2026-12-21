@@ -155,8 +155,10 @@
           <p><a class="mail" href="mailto:fiveinio@gmail.com">fiveinio@gmail.com</a></p>
         </div>
 
-        <form class="form" id="contactForm" action="https://formsubmit.co/fiveinio@gmail.com" method="post">
-          <input type="hidden" name="_subject" value="fiveinio | Yeni iletişim mesajı">
+        <form class="form" id="contactForm" action="https://api.web3forms.com/submit" method="post">
+          <input type="hidden" name="access_key" value="efbdf582-f575-46f9-af21-1863142fd3b8">
+          <input type="hidden" name="subject" value="fiveinio | Yeni iletişim mesajı">
+          <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
           <label>Adınız
             <input type="text" name="name" autocomplete="name" maxlength="100" pattern=".*\S.*" required>
           </label>
@@ -166,8 +168,10 @@
           <label>Mesajınız
             <textarea name="message" rows="5" maxlength="5000" required></textarea>
           </label>
-          <p class="form-note">Adınız, e-posta adresiniz ve mesajınız FormSubmit üzerinden bize iletilir.</p>
-          <button type="submit" class="btn">Mesajı gönder <span aria-hidden="true">↗</span></button>
+          <p class="form-note">Adınız, e-posta adresiniz ve mesajınız Web3Forms üzerinden bize iletilir.</p>
+          <button type="submit" class="btn">Mesajı gönder</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+          <a class="draft" href="mailto:fiveinio@gmail.com" hidden>E-posta uygulamasında devam et ↗</a>
         </form>
       </div>
     </section>

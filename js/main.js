@@ -14,9 +14,53 @@ document.addEventListener('keydown', event => {
   }
 });
 document.querySelector('#year').textContent = new Date().getFullYear();
-const message = document.querySelector('#contactForm textarea');
+const form = document.querySelector('#contactForm');
+const message = form.elements.message;
+const submitButton = form.querySelector('button');
+const feedback = form.querySelector('.form-status');
+const draft = form.querySelector('.draft');
+draft.addEventListener('click', () => {
+  const data = new FormData(form);
+  const body = data.get('message') + '\n\n' + data.get('name') + ' (' + data.get('email') + ')';
+  draft.href = document.querySelector('.mail').href + '?subject=Proje&body=' + encodeURIComponent(body);
+});
 message.addEventListener('input', () => {
   message.setCustomValidity(message.value.trim() ? '' : 'Lütfen mesajınızı yazın.');
+});
+form.addEventListener('input', () => { feedback.textContent = ''; });
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (submitButton.disabled || form.elements.botcheck.checked) return;
+  const data = new FormData(form);
+  draft.hidden = true;
+  const fields = [form.elements.namedItem('name'), form.elements.email, message];
+  fields.forEach(field => { field.readOnly = true; });
+  submitButton.disabled = true;
+  submitButton.textContent = 'Gönderiliyor…';
+  feedback.textContent = '';
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
+  try {
+    const response = await fetch(form.action, {
+      method: 'POST', body: data, headers: { Accept: 'application/json' }, signal: controller.signal
+    });
+    const result = await response.json();
+    if (response.ok && result.success === true) {
+      form.reset();
+      feedback.textContent = 'Mesajınız gönderildi. Teşekkür ederiz.';
+    } else {
+      draft.hidden = false;
+      feedback.textContent = 'Gönderim onaylanmadı. Lütfen tekrar deneyin veya bize e-posta yazın.';
+    }
+  } catch {
+    draft.hidden = false;
+    feedback.textContent = 'Gönderimi doğrulayamadık. Mesajınız formda duruyor. Bize doğrudan e-posta yazabilirsiniz.';
+  } finally {
+    clearTimeout(timer);
+    fields.forEach(field => { field.readOnly = false; });
+    submitButton.disabled = false;
+    submitButton.textContent = 'Mesajı gönder';
+  }
 });
 
 // Draw successive contour lines from the horizon towards the foreground.
