@@ -207,9 +207,11 @@ dialog select {background:var(--field); color:var(--ink); font:inherit; font-siz
 }
 @media(prefers-reduced-motion:no-preference){
   .hero {overflow:hidden}
-  .hero-title-sweep {animation:hero-title-sweep 4s linear infinite}
+  .hero-title-sweep {animation:hero-title-sweep 8s linear infinite}
   .hero-title-sweep > span {
-    color:color-mix(in srgb, var(--ink), var(--orange) clamp(0%, calc((var(--hero-title-progress) - var(--letter-offset)) * 100%), 100%));
+    --letter-progress:clamp(0, calc(var(--hero-title-progress) - var(--letter-offset)), 1);
+    color:color-mix(in srgb, var(--ink), var(--orange) calc(var(--letter-progress) * 100%));
+    text-shadow:0 0 .2em color-mix(in srgb, transparent, var(--orange) calc(min(var(--letter-progress), 1 - var(--letter-progress)) * 160%));
   }
   .go,.reading span:last-child {transition:transform .2s ease}
   article:hover .go,.reading:hover span:last-child {transform:translate(3px,-3px)}
