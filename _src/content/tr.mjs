@@ -51,10 +51,3 @@ export const answersTR = [
   ['Hangi durumda hangi sürümle başlamalı?', 'Ara sıra kullanılan ve bağlantı üzerinden paylaşılan işlemler için önce web uygulamasını deneyin. İş gün içinde sürekli tekrarlanıyorsa ve cihaz özellikleri kritikse mobil prototiple başlayın. Telefonla erişim tek başına mağazadan indirilen bir uygulama gerektirmez.'],
   ['Bir entegrasyonu kabul etmek için neyi test etmeli?', 'En az üç senaryo deneyin. Normal siparişte tek fatura oluşmalı. Aynı bildirim tekrarlandığında sayı değişmemeli. İptal edilen siparişin durumu iki sistemde de izlenebilmeli. Her testi aynı örnek sipariş numarası üzerinden takip edin.']
 ];
-
-export const faqTR = [
-  ['Teklif almak için ne hazırlamalıyım?', 'Ürünü kimin kullanacağını, hangi işi kolaylaştırmak istediğinizi ve varsa hedef tarihinizi yazmanız yeterli. Proje formu bu bilgileri bir araya getirir.'],
-  ['Bütçe ve süre nasıl belirleniyor?', 'Ekran sayısı, kullanıcı rolleri, bağlanacak sistemler ve veri aktarımı süreyi etkiler. İlk sürümde gerekli özellikleri birlikte seçerek kapsamı ve maliyeti netleştiririz.'],
-  ['Mevcut yazılımımı geliştirebilir misiniz?', 'Önce mevcut sistemin yapısını ve değiştirmek istediğiniz akışı inceleriz. İlk mesajda kullandığınız araçları ve yaşadığınız sorunu anlatın. Şifre veya erişim anahtarı göndermeyin.'],
-  ['Yayından sonra destek veriyor musunuz?', 'Evet. Güncelleme, bakım ve yeni özellik taleplerinin kapsamını proje planında birlikte belirleriz.']
-];

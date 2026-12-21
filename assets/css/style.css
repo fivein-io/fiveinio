@@ -146,13 +146,8 @@ article {position:relative; display:flex; flex-direction:column}
 article a::after {content:""; position:absolute; inset:0}
 article:hover h3,.go,.reading span:last-child,.low small {color:var(--accent)}
 .go {margin-top:auto; padding-top:14px; font:22px Arial}
-.reading,.rows summary {display:flex; justify-content:space-between; align-items:center; gap:20px; font-size:clamp(18px,1.55vw,24px); font-weight:600; line-height:1.4; letter-spacing:-.03em; padding:21px 0; cursor:pointer}
-.rows > *,.story .reading {border-bottom:1px solid var(--line)}
-.rows > :first-child {border-top:1px solid var(--line)}
-.rows summary::-webkit-details-marker {display:none}
-.rows summary::after {content:"+"; color:var(--accent); font:24px Arial}
-.rows details[open] summary::after {content:"−"}
-.rows p {padding:0 24px 24px 0}
+.reading {display:flex; justify-content:space-between; align-items:center; gap:20px; font-size:clamp(18px,1.55vw,24px); font-weight:600; line-height:1.4; letter-spacing:-.03em; padding:21px 0; cursor:pointer}
+.story .reading {border-bottom:1px solid var(--line)}
 .story {max-width:780px; padding:clamp(48px,7vw,100px) 0}
 .story h1 {margin:24px 0; font-size:clamp(36px,5vw,68px); text-wrap:balance; overflow-wrap:anywhere}
 .intro {font-size:clamp(19px,2vw,24px); margin-bottom:44px; color:var(--lead)}
@@ -187,7 +182,6 @@ dialog select {background:var(--field); color:var(--ink); font:inherit; font-siz
 @media(max-width:940px){.nav {gap:20px}}
 @media(max-width:760px){
   .header-inner {gap:4px}
-  .rows {margin-top:28px}
   .go {position:absolute; right:0; top:0; padding:0}
   article+article .go {top:24px}
   article h3 {padding-right:26px}
@@ -212,7 +206,6 @@ dialog select {background:var(--field); color:var(--ink); font:inherit; font-siz
 }
 
 .footlinks {flex-wrap:wrap; justify-content:center; gap:12px 18px}
-.rows p a {text-decoration:underline; text-underline-offset:4px}
 .comparison {width:100%; border-collapse:collapse; text-align:left; margin:12px 0 28px}
 .comparison caption {text-align:left; font-size:21px; font-weight:700; margin-bottom:16px}
 .comparison th,.comparison td {border-bottom:1px solid var(--line); padding:14px 8px; vertical-align:top}
