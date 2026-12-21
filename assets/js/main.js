@@ -135,29 +135,46 @@ function drawLandscape(canvas, button = false) {
   ink.addColorStop(center, contour + 'c2');
   ink.addColorStop(1, contour + '80');
   const hill = x => Math.exp(-x*x);
-  const paper = getComputedStyle(canvas).getPropertyValue('--paper');
   const count = Math.ceil(h / 7);
-  for (let i = 0; i <= count; i++) {
+  const columns = Math.min(200, Math.ceil(w / 3));
+  const step = w / columns;
+  // Trace front to back so hidden segments never need painting over.
+  const horizon = new Float32Array(columns + 1).fill(h + 1);
+  const lines = new Path2D();
+  for (let i = count; i >= 0; i--) {
     const t = i / count;
-    ctx.beginPath();
+    let drawing = false;
     const swell = .024*Math.sin(phase + 4*t);
-    for (let x = 0; x <= w + 6; x += 6) {
-      const u = x/w + (mobile ? .096 : 0);
-      const y = .81 + .52*t + (mobile ? 0 : .065*hill((u-.29)/.19))
+    for (let j = 0; j <= columns; j++) {
+      const x = j * step;
+      const u = j / columns + (mobile ? .096 : 0);
+      const y = h * (.81 + .52*t + (mobile ? 0 : .065*hill((u-.29)/.19))
         - .49*hill((u-.92-.23*t-swell)/.19)
         - .31*hill((u-.68+.16*t+swell)/.117)*(1-t)
         - .27*hill((u-.96+.29*t)/.145)*Math.sin(t*Math.PI)
-        + .045*Math.sin(16*u+8*t-phase) + .014*Math.cos(32*u-5*t+phase);
-      ctx.lineTo(x, h*y);
+        + .045*Math.sin(16*u+8*t-phase) + .014*Math.cos(32*u-5*t+phase));
+      if (y >= horizon[j]) {
+        if (drawing) lines.lineTo(x, horizon[j]);
+        drawing = false;
+        continue;
+      }
+      if (!drawing && j > 0) lines.moveTo(x - step, horizon[j-1]);
+      if (j === 0) lines.moveTo(x, y);
+      else lines.lineTo(x, y);
+      horizon[j] = y;
+      drawing = true;
     }
-    ctx.lineTo(w,h+1);
-    ctx.lineTo(0,h+1);
-    ctx.fillStyle = paper;
-    ctx.fill();
-    ctx.strokeStyle = ink;
-    ctx.lineWidth = .85;
-    ctx.stroke();
   }
+  ctx.beginPath();
+  horizon.forEach((y, j) => ctx.lineTo(j * step, y));
+  ctx.lineTo(w,h+1);
+  ctx.lineTo(0,h+1);
+  ctx.fillStyle = getComputedStyle(canvas).getPropertyValue('--paper');
+  ctx.fill();
+  ctx.strokeStyle = ink;
+  ctx.lineJoin = 'bevel';
+  ctx.lineWidth = .85;
+  ctx.stroke(lines);
 }
 function redraw() {
   if (canvas) drawLandscape(canvas);
@@ -169,15 +186,14 @@ if (canvas) {
   let frame;
   let last = 0;
   function animate(now) {
-    if (now - last >= 1000 / 30) {
-      phase += Math.min(now - last, 100) / 1600;
-      last = now;
-      redraw();
-    }
+    if (last) phase += Math.min(now - last, 50) / 1600;
+    last = now;
+    redraw();
     frame = requestAnimationFrame(animate);
   }
   function updateMotion() {
     cancelAnimationFrame(frame);
+    last = 0;
     if (visible && !reduced.matches) frame = requestAnimationFrame(animate);
   }
   new IntersectionObserver(([entry]) => {
