@@ -1,6 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://fiveinio.com/</loc>
-  </url>
+  <url><loc>https://fiveinio.com/</loc></url>
+  <url><loc>https://fiveinio.com/tr/hizmetler/web-uygulamalari/</loc></url>
+  <url><loc>https://fiveinio.com/tr/hizmetler/mobil-uygulamalar/</loc></url>
+  <url><loc>https://fiveinio.com/tr/hizmetler/ozel-yazilim/</loc></url>
+  <url><loc>https://fiveinio.com/tr/hizmetler/api-entegrasyonu/</loc></url>
+  <url><loc>https://fiveinio.com/tr/hizmetler/arayuz-tasarimi/</loc></url>
+  <url><loc>https://fiveinio.com/tr/rehber/stok-takibi/</loc></url>
+  <url><loc>https://fiveinio.com/tr/rehber/web-mi-mobil-mi/</loc></url>
+  <url><loc>https://fiveinio.com/tr/rehber/api-entegrasyon-plani/</loc></url>
+  <url><loc>https://fiveinio.com/tr/gizlilik/</loc></url>
+  <url><loc>https://fiveinio.com/en/</loc></url>
+  <url><loc>https://fiveinio.com/en/services/web-applications/</loc></url>
+  <url><loc>https://fiveinio.com/en/services/mobile-apps/</loc></url>
+  <url><loc>https://fiveinio.com/en/services/custom-software/</loc></url>
+  <url><loc>https://fiveinio.com/en/services/api-integration/</loc></url>
+  <url><loc>https://fiveinio.com/en/services/interface-design/</loc></url>
+  <url><loc>https://fiveinio.com/en/guides/inventory-demo/</loc></url>
+  <url><loc>https://fiveinio.com/en/guides/web-or-mobile/</loc></url>
+  <url><loc>https://fiveinio.com/en/guides/planning-api-integrations/</loc></url>
+  <url><loc>https://fiveinio.com/en/privacy/</loc></url>
 </urlset>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 | fiveinio</title>
+  <meta name="robots" content="noindex">
+  <link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/manrope-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/assets/images/logo.svg" type="image/svg+xml">
+  <script>
+    try {
+      if (localStorage.getItem('fiveinio-theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+      }
+    } catch { /* Storage may be disabled. */ }
+  </script>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="mark" viewBox="115 413 202 194">
+      <path d="M135 475 L207 428 M228 428 L298 475 M303 500 L277 577 M257 592 L175 592 M155 577 L130 500"
+            fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round"/>
+      <circle cx="216" cy="518" r="22" fill="#ff723c"/>
+    </symbol>
+  </svg>
+
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="fiveinio ana sayfa">
+        <svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>
+        <span class="wordmark">fivein<b>io</b></span>
+      </a>
+
+      <a class="language" lang="en" aria-label="English" href="/en/">EN</a>
+      <button class="theme" type="button" aria-label="Açık tema" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <g class="sun">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+          </g>
+          <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+        </svg>
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav" aria-label="Menüyü aç">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="nav">
+        <a href="/#hizmetler">Hizmetler</a>
+        <a href="/#surec">Süreç</a>
+        <a href="/#rehber">Rehber</a>
+        <a href="/#iletisim" class="outline">İletişim <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="hero"><canvas id="landscape" aria-hidden="true"></canvas><div class="container">
+        <p class="eyebrow">404</p><h1>Sayfa bulunamadı<span>.</span></h1>
+        <p class="lead">Bağlantı değişmiş olabilir.</p>
+        <a class="btn" href="/">Ana sayfaya dön <span aria-hidden="true">↗</span></a> <a class="english-home" lang="en" href="/en/">English home</a>
+      </div></main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="brand">
+        <svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>
+        <span class="wordmark">fivein<b>io</b></span>
+      </span>
+      <nav class="footlinks"><a href="/#sss">SSS</a><a href="/tr/gizlilik/">Gizlilik</a><a href="/#iletisim">İletişim</a></nav>
+      <p>© <span id="year"></span> fiveinio. Tüm hakları saklıdır.</p>
+    </div>
+  </footer>
+
+
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>

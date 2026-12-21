@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
@@ -6,43 +6,25 @@
   <title>Web ve Mobil Uygulama Geliştirme | fiveinio</title>
   <meta name="description" content="fiveinio ile işinize özel web ve mobil uygulamalar geliştirin. Kurumsal web siteleri, yönetim panelleri ve API entegrasyonları için projenizi konuşalım.">
   <link rel="canonical" href="https://fiveinio.com/">
+  <link rel="alternate" hreflang="tr" href="https://fiveinio.com/">
+  <link rel="alternate" hreflang="en" href="https://fiveinio.com/en/">
+  <link rel="alternate" hreflang="x-default" href="https://fiveinio.com/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:site_name" content="fiveinio">
   <meta property="og:url" content="https://fiveinio.com/">
   <meta property="og:title" content="Web ve Mobil Uygulama Geliştirme | fiveinio">
-  <meta property="og:description" content="İşinize özel web ve mobil uygulamalar geliştiriyor, mevcut sistemlerinizi birbirine bağlıyoruz.">
-  <meta property="og:image" content="https://fiveinio.com/assets/fiveinio.png">
+  <meta property="og:description" content="fiveinio ile işinize özel web ve mobil uygulamalar geliştirin. Kurumsal web siteleri, yönetim panelleri ve API entegrasyonları için projenizi konuşalım.">
+  <meta property="og:image" content="https://fiveinio.com/assets/images/fiveinio.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="fiveinio — İşinize özel yazılım çözümleri">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image:alt" content="fiveinio — İşinize özel yazılım çözümleri">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://fiveinio.com/#organization",
-        "name": "fiveinio",
-        "url": "https://fiveinio.com/",
-        "email": "fiveinio@gmail.com",
-        "logo": "https://fiveinio.com/assets/brand.png"
-      },
-      {
-        "@type": "WebSite",
-        "name": "fiveinio",
-        "url": "https://fiveinio.com/",
-        "inLanguage": "tr",
-        "publisher": {"@id": "https://fiveinio.com/#organization"}
-      }
-    ]
-  }
-  </script>
-  <link rel="preload" href="assets/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/manrope-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://fiveinio.com/#organization","name":"fiveinio","url":"https://fiveinio.com/","email":"fiveinio@gmail.com","logo":"https://fiveinio.com/assets/images/brand.png"},{"@type":"WebSite","name":"fiveinio","url":"https://fiveinio.com/","inLanguage":["tr","en"],"publisher":{"@id":"https://fiveinio.com/#organization"}}]}</script>
+  <link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/manrope-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/assets/images/logo.svg" type="image/svg+xml">
   <script>
     try {
       if (localStorage.getItem('fiveinio-theme') === 'light') {
@@ -50,7 +32,7 @@
       }
     } catch { /* Storage may be disabled. */ }
   </script>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -63,11 +45,12 @@
 
   <header class="header" id="header">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="fiveinio ana sayfa">
+      <a href="/" class="brand" aria-label="fiveinio ana sayfa">
         <svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>
         <span class="wordmark">fivein<b>io</b></span>
       </a>
 
+      <a class="language" lang="en" aria-label="English" href="/en/">EN</a>
       <button class="theme" type="button" aria-label="Açık tema" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <g class="sun">
@@ -82,9 +65,10 @@
       </button>
 
       <nav class="nav" id="nav">
-        <a href="#hizmetler">Hizmetler</a>
-        <a href="#surec">Süreç</a>
-        <a href="#iletisim" class="outline">İletişim <span aria-hidden="true">↗</span></a>
+        <a href="/#hizmetler">Hizmetler</a>
+        <a href="/#surec">Süreç</a>
+        <a href="/#rehber">Rehber</a>
+        <a href="/#iletisim" class="outline">İletişim <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
@@ -106,28 +90,28 @@
         <div class="grid grid-services">
           <article>
             <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5h26v22H3z M3 12h26 M8 8.5h.2 M12 8.5h.2"/></svg>
-            <h3>Web uygulamaları</h3>
-            <p>Kurumsal web siteleri, müşteri portalları ve yönetim panelleri.</p>
+            <h3><a href="/tr/hizmetler/web-uygulamalari/">Web uygulamaları</a></h3>
+            <p>Kurumsal web siteleri, müşteri portalları ve yönetim panelleri.</p><span class="go" aria-hidden="true">↗</span>
           </article>
           <article>
             <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 2h12q3 0 3 3v22q0 3-3 3H10q-3 0-3-3V5q0-3 3-3 M14 25h4"/></svg>
-            <h3>Mobil uygulamalar</h3>
-            <p>iOS ve Android için sipariş, rezervasyon ve saha takibi uygulamaları.</p>
+            <h3><a href="/tr/hizmetler/mobil-uygulamalar/">Mobil uygulamalar</a></h3>
+            <p>iOS ve Android için sipariş, rezervasyon ve saha takibi uygulamaları.</p><span class="go" aria-hidden="true">↗</span>
           </article>
           <article>
             <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 9l-7 7 7 7 M23 9l7 7-7 7 M19 4l-6 24"/></svg>
-            <h3>Özel yazılım</h3>
-            <p>Teklif, stok ve onay süreçlerinizi tek ekrandan yöneteceğiniz yazılımlar.</p>
+            <h3><a href="/tr/hizmetler/ozel-yazilim/">Özel yazılım</a></h3>
+            <p>Teklif, stok ve onay süreçlerinizi tek ekrandan yöneteceğiniz yazılımlar.</p><span class="go" aria-hidden="true">↗</span>
           </article>
           <article>
             <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 3h10v10H3z M19 19h10v10H19z M19 8h5v6 M13 24H8v-6"/></svg>
-            <h3>API ve entegrasyon</h3>
-            <p>Ödeme, kargo ve muhasebe sistemleri arasında veri aktaran API bağlantıları.</p>
+            <h3><a href="/tr/hizmetler/api-entegrasyonu/">API ve entegrasyon</a></h3>
+            <p>Ödeme, kargo ve muhasebe sistemleri arasında veri aktaran API bağlantıları.</p><span class="go" aria-hidden="true">↗</span>
           </article>
           <article>
             <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l14 8-14 8-14-8z M2 16l14 8 14-8 M2 22l14 8 14-8"/></svg>
-            <h3>Arayüz tasarımı</h3>
-            <p>Web ve mobil ürünler için kullanıcı akışları ve etkileşimli prototipler.</p>
+            <h3><a href="/tr/hizmetler/arayuz-tasarimi/">Arayüz tasarımı</a></h3>
+            <p>Web ve mobil ürünler için kullanıcı akışları ve etkileşimli prototipler.</p><span class="go" aria-hidden="true">↗</span>
           </article>
         </div>
       </div>
@@ -146,12 +130,30 @@
       </div>
     </section>
 
+    <section class="section" id="rehber">
+      <div class="container contact">
+        <div><p class="eyebrow">Örnekler ve yazılar</p><h2>Proje rehberleri</h2></div>
+        <div class="rows"><a class="reading" href="/tr/rehber/stok-takibi/"><span>Stok takip demosu</span> <span aria-hidden="true">↗</span></a>
+<a class="reading" href="/tr/rehber/web-mi-mobil-mi/"><span>Web mi, mobil uygulama mı?</span> <span aria-hidden="true">↗</span></a>
+<a class="reading" href="/tr/rehber/api-entegrasyon-plani/"><span>API entegrasyonunu planlamak</span> <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+    <section class="section" id="sss">
+      <div class="container contact">
+        <h2>Sık sorulan sorular</h2>
+        <div class="rows"><details><summary>Teklif almak için ne hazırlamalıyım?</summary><p>Ürünü kimin kullanacağını, hangi işi kolaylaştırmak istediğinizi ve varsa hedef tarihinizi yazmanız yeterli. Proje formu bu bilgileri bir araya getirir.</p></details>
+<details><summary>Bütçe ve süre nasıl belirleniyor?</summary><p>Ekran sayısı, kullanıcı rolleri, bağlanacak sistemler ve veri aktarımı süreyi etkiler. İlk sürümde gerekli özellikleri birlikte seçerek kapsamı ve maliyeti netleştiririz.</p></details>
+<details><summary>Mevcut yazılımımı geliştirebilir misiniz?</summary><p>Önce mevcut sistemin yapısını ve değiştirmek istediğiniz akışı inceleriz. İlk mesajda kullandığınız araçları ve yaşadığınız sorunu anlatın. Şifre veya erişim anahtarı göndermeyin.</p></details>
+<details><summary>Yayından sonra destek veriyor musunuz?</summary><p>Evet. Güncelleme, bakım ve yeni özellik taleplerinin kapsamını proje planında birlikte belirleriz.</p></details></div>
+      </div>
+    </section>
     <section class="section section-contact" id="iletisim">
       <div class="container contact">
         <div>
           <p class="eyebrow">İletişim</p>
           <h2>Bir fikriniz mi var?</h2>
           <p class="section-lead">Kısaca anlatın, nasıl hayata geçirebileceğimizi konuşalım.</p>
+          <button type="button" class="outline plan" id="startPlan" hidden>Teklif talebi hazırla <span aria-hidden="true">↗</span></button>
           <p><a class="mail" href="mailto:fiveinio@gmail.com">fiveinio@gmail.com</a></p>
         </div>
 
@@ -168,7 +170,7 @@
           <label>Mesajınız
             <textarea name="message" rows="5" maxlength="5000" required></textarea>
           </label>
-          <p class="form-note">Adınız, e-posta adresiniz ve mesajınız Web3Forms üzerinden bize iletilir.</p>
+          <p class="form-note">Adınız, e-posta adresiniz ve mesajınız Web3Forms üzerinden bize iletilir. <a href="/tr/gizlilik/">Gizlilik</a></p>
           <button type="submit" class="btn">Mesajı gönder</button>
           <p class="form-status" role="status" aria-live="polite"></p>
           <details class="draft"><summary>Doğrudan e-posta ile gönder</summary>
@@ -191,10 +193,12 @@
         <svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>
         <span class="wordmark">fivein<b>io</b></span>
       </span>
+      <nav class="footlinks"><a href="/#sss">SSS</a><a href="/tr/gizlilik/">Gizlilik</a><a href="/#iletisim">İletişim</a></nav>
       <p>© <span id="year"></span> fiveinio. Tüm hakları saklıdır.</p>
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script defer src="/assets/js/planner.js"></script>
+  <script src="/assets/js/main.js"></script>
 </body>
 </html>

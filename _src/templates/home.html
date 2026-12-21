@@ -1,0 +1,160 @@
+﻿<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{head}}
+  <link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/manrope-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/assets/images/logo.svg" type="image/svg+xml">
+  <script>
+    try {
+      if (localStorage.getItem('fiveinio-theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+      }
+    } catch { /* Storage may be disabled. */ }
+  </script>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="mark" viewBox="115 413 202 194">
+      <path d="M135 475 L207 428 M228 428 L298 475 M303 500 L277 577 M257 592 L175 592 M155 577 L130 500"
+            fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round"/>
+      <circle cx="216" cy="518" r="22" fill="#ff723c"/>
+    </symbol>
+  </svg>
+
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="{{home}}" class="brand" aria-label="[[fiveinio ana sayfa|fiveinio home]]">
+        <svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>
+        <span class="wordmark">fivein<b>io</b></span>
+      </a>
+
+      {{language}}
+      <button class="theme" type="button" aria-label="[[Açık tema|Light theme]]" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <g class="sun">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+          </g>
+          <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+        </svg>
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav" aria-label="[[Menüyü aç|Open menu]]">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="nav">{{nav}}</nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <section class="hero">
+      <canvas id="landscape" aria-hidden="true"></canvas>
+      <div class="container">
+        <h1>[[İşinize özel<br>yazılım çözümleri|Software built<br>for your business]]<span>.</span></h1>
+        <p class="lead">[[İş süreçlerinizi kolaylaştıran web ve mobil uygulamalar geliştiriyor, mevcut sistemlerinizi birbirine bağlıyoruz.|We build web and mobile apps that simplify your daily work and connect the systems you already use.]]</p>
+        {{cta}}
+      </div>
+    </section>
+
+    <section class="section" id="hizmetler">
+      <div class="container">
+        <h2>[[Hizmetlerimiz|Our services]]</h2>
+        <div class="grid grid-services">
+          <article>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5h26v22H3z M3 12h26 M8 8.5h.2 M12 8.5h.2"/></svg>
+            {{card}}
+          </article>
+          <article>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 2h12q3 0 3 3v22q0 3-3 3H10q-3 0-3-3V5q0-3 3-3 M14 25h4"/></svg>
+            {{card}}
+          </article>
+          <article>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 9l-7 7 7 7 M23 9l7 7-7 7 M19 4l-6 24"/></svg>
+            {{card}}
+          </article>
+          <article>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 3h10v10H3z M19 19h10v10H19z M19 8h5v6 M13 24H8v-6"/></svg>
+            {{card}}
+          </article>
+          <article>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l14 8-14 8-14-8z M2 16l14 8 14-8 M2 22l14 8 14-8"/></svg>
+            {{card}}
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="surec">
+      <div class="container">
+        <p class="eyebrow">[[Süreç|Process]]</p>
+        <h2>[[Nasıl çalışıyoruz?|How we work]]</h2>
+        <ol class="steps">
+          <li><h3>[[Keşif|Discovery]]</h3><p>[[İhtiyacı ve hedefi dinliyor, kapsamı birlikte netleştiriyoruz.|We listen to your goals and agree on the scope together.]]</p></li>
+          <li><h3>[[Tasarım|Design]]</h3><p>[[Ekranları ve mimariyi kod yazmadan önce görünür hale getiriyoruz.|We map out screens and architecture before writing code.]]</p></li>
+          <li><h3>[[Geliştirme|Development]]</h3><p>[[Kısa adımlarla ilerliyor, çalışan sürümü düzenli olarak paylaşıyoruz.|We work in short cycles and share working versions regularly.]]</p></li>
+          <li><h3>[[Yayın ve destek|Launch and support]]</h3><p>[[Yayına alıyor, sonrasında bakım ve geliştirmeye devam ediyoruz.|We launch the product and keep it running as your needs change.]]</p></li>
+        </ol>
+      </div>
+    </section>
+
+    {{more}}
+    <section class="section section-contact" id="iletisim">
+      <div class="container contact">
+        <div>
+          <p class="eyebrow">[[İletişim|Contact]]</p>
+          <h2>[[Bir fikriniz mi var?|Have an idea?]]</h2>
+          <p class="section-lead">[[Kısaca anlatın, nasıl hayata geçirebileceğimizi konuşalım.|Tell us what you have in mind and we’ll explore how to build it.]]</p>
+          {{planner}}
+          <p><a class="mail" href="mailto:fiveinio@gmail.com">fiveinio@gmail.com</a></p>
+        </div>
+
+        <form class="form" id="contactForm" action="https://api.web3forms.com/submit" method="post">
+          <input type="hidden" name="access_key" value="efbdf582-f575-46f9-af21-1863142fd3b8">
+          <input type="hidden" name="subject" value="fiveinio | [[Yeni iletişim mesajı|New enquiry]]">
+          <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
+          <label>[[Adınız|Your name]]
+            <input type="text" name="name" autocomplete="name" maxlength="100" pattern=".*\S.*" required>
+          </label>
+          <label>[[E-posta|Email]]
+            <input type="email" name="email" autocomplete="email" required>
+          </label>
+          <label>[[Mesajınız|Your message]]
+            <textarea name="message" rows="5" maxlength="5000" required></textarea>
+          </label>
+          <p class="form-note">[[Adınız, e-posta adresiniz ve mesajınız Web3Forms üzerinden bize iletilir.|Web3Forms forwards your name, email and message to us.]] {{privacy}}</p>
+          <button type="submit" class="btn">[[Mesajı gönder|Send message]]</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+          <details class="draft"><summary>[[Doğrudan e-posta ile gönder|Send by email instead]]</summary>
+            <p>[[Mesajınızı aşağıdaki seçeneklerden biriyle açıp gönderimi e-posta hesabınızda tamamlayabilirsiniz.|Open a draft below and finish sending it in your email account.]]</p>
+            <div class="draft-actions">
+              <button type="button" id="gmailDraft">[[Gmail’de aç|Open Gmail]] ↗</button>
+              <button type="button" id="emailDraft">[[E-posta uygulamasında aç|Open email app]]</button>
+              <button type="button" id="copyMessage">[[Mesajı kopyala|Copy message]]</button>
+            </div>
+            <p id="copyStatus" role="status"></p>
+          </details>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="brand">
+        <svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>
+        <span class="wordmark">fivein<b>io</b></span>
+      </span>
+      {{footer}}
+      <p>© <span id="year"></span> fiveinio. [[Tüm hakları saklıdır.|All rights reserved.]]</p>
+    </div>
+  </footer>
+
+  {{extra}}
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>
