@@ -1,6 +1,6 @@
 ﻿import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { tr, faqTR, answersTR } from './content/tr.mjs';
-import { en, faqEN, answersEN } from './content/en.mjs';
+import { tr, answersTR } from './content/tr.mjs';
+import { en, answersEN } from './content/en.mjs';
 
 // Run node _src/build.mjs from the repository root. GitHub Pages serves the output directly.
 const template = readFileSync('_src/templates/home.html','utf8').trim();
@@ -23,38 +23,23 @@ for (const english of [false,true]) {
   const route = i => pathFor(english,i);
   const home = route(-1);
   const services = t('Hizmetler','Services');
-  const notes = t('Proje rehberleri','Project guides');
   const contact = t('İletişim','Contact');
   const privacy = `<a href="${route(8)}">${t('Gizlilik','Privacy')}</a>`;
   const nav = `
         <a href="${home}#hizmetler">${services}</a>
         <a href="${home}#surec">${t('Süreç','Process')}</a>
-        <a href="${home}#rehber">${t('Rehber','Guides')}</a>
         <a href="${home}#iletisim" class="outline">${contact} ${arrow}</a>
       `;
   const link = i => `<a class="reading" href="${route(i)}"><span>${pages[i][1]}</span> ${arrow}</a>`;
-  const more = `<section class="section" id="rehber">
-      <div class="container contact">
-        <div><p class="eyebrow">${t('Örnekler ve yazılar','Examples and articles')}</p><h2>${notes}</h2></div>
-        <div class="rows">${[5,6,7].map(link).join('\n')}</div>
-      </div>
-    </section>
-    <section class="section" id="sss">
-      <div class="container contact">
-        <h2>${t('Sık sorulan sorular','Common questions')}</h2>
-        <div class="rows"><details id="fiveinio"><summary>${t('fiveinio ne iş yapar?','What does fiveinio do?')}</summary><p>${pages[9][2]} <a href="${route(9)}">${t('Hakkımızda','About us')} ${arrow}</a></p></details>
-          ${t(faqTR,faqEN).map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('\n')}</div>
-      </div>
-    </section>`;
-  const cta = `<a href="#iletisim" class="btn">${t('Projenizi konuşalım','Discuss your project')} ${arrow}</a>`;
+  const cta = `<a href="#iletisim" class="btn"><canvas aria-hidden="true"></canvas>${t('Projenizi konuşalım','Discuss your project')} ${arrow}</a>`;
   const planner = `<button type="button" class="outline plan" id="startPlan" hidden>${t('Teklif talebi hazırla','Plan a project')} ${arrow}</button>`;
-  const footer = `<nav class="footlinks"><a href="${route(9)}">${t('Hakkımızda','About')}</a><a href="${home}#sss">${t('SSS','FAQ')}</a>${privacy}<a href="${home}#iletisim">${contact}</a></nav>`;
+  const footer = `<nav class="footlinks"><a href="${route(9)}">${t('Hakkımızda','About')}</a>${privacy}<a href="${home}#iletisim">${contact}</a></nav>`;
 
   function detail(i) {
     const [,title,summary,...copy] = pages[i];
     const service = i < 5;
-    const back = service ? '#hizmetler' : i>=8 ? '' : '#rehber';
-    const label = service ? services : i>=8 ? t('Ana sayfa','Home') : notes;
+    const back = service ? '#hizmetler' : '';
+    const label = service ? services : t('Ana sayfa','Home');
     if (answers[i]) copy.unshift(...answers[i]);
     let sections = '';
     for (let n=0;n<copy.length;n+=2) sections += `<section id="part-${n/2+1}"><h2>${copy[n]}</h2><p>${copy[n+1]}</p></section>\n`;
@@ -101,9 +86,11 @@ for (const english of [false,true]) {
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image:alt" content="${alt}">
   <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph})}</script>`}`;
-    const language=`<a class="language" lang="${t('en','tr')}" aria-label="${t('English','Türkçe')}" href="${pathFor(!english,i)}">${t('EN','TR')}</a>`;
+    const current = `<span aria-current="true">${t('TR','EN')}</span>`;
+    const alternate = `<a class="language" lang="${t('en','tr')}" aria-label="${t('English','Türkçe')}" href="${pathFor(!english,i)}">${t('EN','TR')}</a>`;
+    const language = `<div class="languages">${english ? alternate + current : current + alternate}</div>`;
     const extra=i===-1?'<script defer src="/assets/js/planner.js"></script>':'';
-    const fields={lang,head,home,language,nav,cta,planner,more,privacy,footer,extra};
+    const fields={lang,head,home,language,nav,cta,planner,privacy,footer,extra};
     let html=template;
     if(i>=0) html=html.replace(/<main[^]*?<\/main>/,detail(i));
     if(error) html=html.replace(/<main[^]*?<\/main>/,`<main class="hero"><canvas id="landscape" aria-hidden="true"></canvas><div class="container">

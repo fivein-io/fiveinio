@@ -50,7 +50,15 @@
         <span class="wordmark">fivein<b>io</b></span>
       </a>
 
-      <a class="language" lang="tr" aria-label="Türkçe" href="/tr/rehber/stok-takibi/">TR</a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="nav">
+        <a href="/en/#hizmetler">Services</a>
+        <a href="/en/#surec">Process</a>
+        <a href="/en/#iletisim" class="outline">Contact <span aria-hidden="true">↗</span></a>
+      </nav>
+      <div class="languages"><a class="language" lang="tr" aria-label="Türkçe" href="/tr/rehber/stok-takibi/">TR</a><span aria-current="true">EN</span></div>
       <button class="theme" type="button" aria-label="Light theme" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <g class="sun">
@@ -60,21 +68,11 @@
           <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
         </svg>
       </button>
-      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
-
-      <nav class="nav" id="nav">
-        <a href="/en/#hizmetler">Services</a>
-        <a href="/en/#surec">Process</a>
-        <a href="/en/#rehber">Guides</a>
-        <a href="/en/#iletisim" class="outline">Contact <span aria-hidden="true">↗</span></a>
-      </nav>
     </div>
   </header>
 
   <main class="container story" id="top">
-      <a class="eyebrow" href="/en/#rehber">← Project guides</a>
+      <a class="eyebrow" href="/en/">← Home</a>
       <h1>Inventory demo<span>.</span></h1>
       <p class="intro">Try receiving and dispatching stock in a sample warehouse.</p>
       <section id="part-1"><h2>How it works</h2><p>These are sample quantities. A warning appears when the count reaches the minimum. Changes only affect this tab and reset on reload.</p></section>
@@ -100,7 +98,7 @@
         <svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>
         <span class="wordmark">fivein<b>io</b></span>
       </span>
-      <nav class="footlinks"><a href="/en/about/">About</a><a href="/en/#sss">FAQ</a><a href="/en/privacy/">Privacy</a><a href="/en/#iletisim">Contact</a></nav>
+      <nav class="footlinks"><a href="/en/about/">About</a><a href="/en/privacy/">Privacy</a><a href="/en/#iletisim">Contact</a></nav>
       <p>© <span id="year"></span> fiveinio. All rights reserved.</p>
     </div>
   </footer>

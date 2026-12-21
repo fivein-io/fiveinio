@@ -50,7 +50,15 @@
         <span class="wordmark">fivein<b>io</b></span>
       </a>
 
-      <a class="language" lang="en" aria-label="English" href="/en/services/custom-software/">EN</a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav" aria-label="Menüyü aç">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="nav">
+        <a href="/#hizmetler">Hizmetler</a>
+        <a href="/#surec">Süreç</a>
+        <a href="/#iletisim" class="outline">İletişim <span aria-hidden="true">↗</span></a>
+      </nav>
+      <div class="languages"><span aria-current="true">TR</span><a class="language" lang="en" aria-label="English" href="/en/services/custom-software/">EN</a></div>
       <button class="theme" type="button" aria-label="Açık tema" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <g class="sun">
@@ -60,16 +68,6 @@
           <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
         </svg>
       </button>
-      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav" aria-label="Menüyü aç">
-        <span></span><span></span><span></span>
-      </button>
-
-      <nav class="nav" id="nav">
-        <a href="/#hizmetler">Hizmetler</a>
-        <a href="/#surec">Süreç</a>
-        <a href="/#rehber">Rehber</a>
-        <a href="/#iletisim" class="outline">İletişim <span aria-hidden="true">↗</span></a>
-      </nav>
     </div>
   </header>
 
@@ -92,7 +90,7 @@
         <svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>
         <span class="wordmark">fivein<b>io</b></span>
       </span>
-      <nav class="footlinks"><a href="/tr/hakkimizda/">Hakkımızda</a><a href="/#sss">SSS</a><a href="/tr/gizlilik/">Gizlilik</a><a href="/#iletisim">İletişim</a></nav>
+      <nav class="footlinks"><a href="/tr/hakkimizda/">Hakkımızda</a><a href="/tr/gizlilik/">Gizlilik</a><a href="/#iletisim">İletişim</a></nav>
       <p>© <span id="year"></span> fiveinio. Tüm hakları saklıdır.</p>
     </div>
   </footer>

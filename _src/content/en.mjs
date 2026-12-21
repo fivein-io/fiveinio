@@ -50,9 +50,3 @@ export const answersEN = [
   ['Which version should you start with?', 'Start with the web for occasional tasks people access through a shared link. Try a mobile prototype first for frequent work that depends on device features. Using a phone alone does not require installing an app.'],
   ['What should an integration acceptance test cover?', 'Try three cases. A normal order creates one invoice. A repeated notification leaves the count unchanged. A cancellation can be traced in both systems. Follow the same sample order ID through each step.']
 ];
-export const faqEN = [
-  ['What do I need for a quote?', 'Tell us who will use the product, which task you want to improve and any target date. The project planner helps put those details together.'],
-  ['How do you estimate cost and timing?', 'Screens, user roles, integrations and data migration all affect the estimate. We choose the essentials for a first release together before finalising scope and cost.'],
-  ['Can you extend our existing software?', 'We first review the system and the workflow you want to change. Describe the tools you use and the problem you face. Please do not send passwords or access keys.'],
-  ['Do you offer support after launch?', 'Yes. We agree on the scope of updates, maintenance and new features during project planning.']
-];

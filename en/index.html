@@ -50,7 +50,15 @@
         <span class="wordmark">fivein<b>io</b></span>
       </a>
 
-      <a class="language" lang="tr" aria-label="Türkçe" href="/">TR</a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="nav">
+        <a href="/en/#hizmetler">Services</a>
+        <a href="/en/#surec">Process</a>
+        <a href="/en/#iletisim" class="outline">Contact <span aria-hidden="true">↗</span></a>
+      </nav>
+      <div class="languages"><a class="language" lang="tr" aria-label="Türkçe" href="/">TR</a><span aria-current="true">EN</span></div>
       <button class="theme" type="button" aria-label="Light theme" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <g class="sun">
@@ -60,16 +68,6 @@
           <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
         </svg>
       </button>
-      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
-
-      <nav class="nav" id="nav">
-        <a href="/en/#hizmetler">Services</a>
-        <a href="/en/#surec">Process</a>
-        <a href="/en/#rehber">Guides</a>
-        <a href="/en/#iletisim" class="outline">Contact <span aria-hidden="true">↗</span></a>
-      </nav>
     </div>
   </header>
 
@@ -80,7 +78,7 @@
       <div class="container">
         <h1>Software built<br>for your business<span>.</span></h1>
         <p class="lead">We build web and mobile apps that simplify your daily work and connect the systems you already use.</p>
-        <a href="#iletisim" class="btn">Discuss your project <span aria-hidden="true">↗</span></a>
+        <a href="#iletisim" class="btn"><canvas aria-hidden="true"></canvas>Discuss your project <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
@@ -130,24 +128,6 @@
       </div>
     </section>
 
-    <section class="section" id="rehber">
-      <div class="container contact">
-        <div><p class="eyebrow">Examples and articles</p><h2>Project guides</h2></div>
-        <div class="rows"><a class="reading" href="/en/guides/inventory-demo/"><span>Inventory demo</span> <span aria-hidden="true">↗</span></a>
-<a class="reading" href="/en/guides/web-or-mobile/"><span>Web or mobile app?</span> <span aria-hidden="true">↗</span></a>
-<a class="reading" href="/en/guides/planning-api-integrations/"><span>Planning an API integration</span> <span aria-hidden="true">↗</span></a></div>
-      </div>
-    </section>
-    <section class="section" id="sss">
-      <div class="container contact">
-        <h2>Common questions</h2>
-        <div class="rows"><details id="fiveinio"><summary>What does fiveinio do?</summary><p>fiveinio is a software development team building web and mobile applications, custom business software, API integrations and user interfaces. <a href="/en/about/">About us <span aria-hidden="true">↗</span></a></p></details>
-          <details><summary>What do I need for a quote?</summary><p>Tell us who will use the product, which task you want to improve and any target date. The project planner helps put those details together.</p></details>
-<details><summary>How do you estimate cost and timing?</summary><p>Screens, user roles, integrations and data migration all affect the estimate. We choose the essentials for a first release together before finalising scope and cost.</p></details>
-<details><summary>Can you extend our existing software?</summary><p>We first review the system and the workflow you want to change. Describe the tools you use and the problem you face. Please do not send passwords or access keys.</p></details>
-<details><summary>Do you offer support after launch?</summary><p>Yes. We agree on the scope of updates, maintenance and new features during project planning.</p></details></div>
-      </div>
-    </section>
     <section class="section section-contact" id="iletisim">
       <div class="container contact">
         <div>
@@ -194,7 +174,7 @@
         <svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>
         <span class="wordmark">fivein<b>io</b></span>
       </span>
-      <nav class="footlinks"><a href="/en/about/">About</a><a href="/en/#sss">FAQ</a><a href="/en/privacy/">Privacy</a><a href="/en/#iletisim">Contact</a></nav>
+      <nav class="footlinks"><a href="/en/about/">About</a><a href="/en/privacy/">Privacy</a><a href="/en/#iletisim">Contact</a></nav>
       <p>© <span id="year"></span> fiveinio. All rights reserved.</p>
     </div>
   </footer>
