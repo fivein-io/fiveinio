@@ -16,23 +16,47 @@ document.addEventListener('keydown', event => {
 document.querySelector('#year').textContent = new Date().getFullYear();
 const form = document.querySelector('#contactForm');
 const message = form.elements.message;
-const submitButton = form.querySelector('button');
+const submitButton = form.querySelector('[type=submit]');
 const feedback = form.querySelector('.form-status');
 const draft = form.querySelector('.draft');
-draft.addEventListener('click', () => {
+const copyStatus = document.querySelector('#copyStatus');
+const recipient = document.querySelector('.mail').textContent.trim();
+function draftBody() {
   const data = new FormData(form);
-  const body = data.get('message') + '\n\n' + data.get('name') + ' (' + data.get('email') + ')';
-  draft.href = document.querySelector('.mail').href + '?subject=Proje&body=' + encodeURIComponent(body);
+  return data.get('message') + '\n\n' + data.get('name') + ' (' + data.get('email') + ')';
+}
+document.querySelector('#gmailDraft').addEventListener('click', () => {
+  const url = new URL('https://mail.google.com/mail/');
+  url.search = new URLSearchParams({view:'cm', fs:'1', to:recipient, su:'Proje', body:draftBody()});
+  window.open(url.href, '_blank', 'noopener,noreferrer');
+});
+document.querySelector('#emailDraft').addEventListener('click', () => {
+  location.href = 'mailto:' + recipient + '?subject=Proje&body=' + encodeURIComponent(draftBody());
+});
+document.querySelector('#copyMessage').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(draftBody());
+    copyStatus.textContent = 'Kopyalandı. Mesajınızı ' + recipient + ' adresine gönderebilirsiniz.';
+  } catch {
+    message.focus();
+    message.select();
+    copyStatus.textContent = 'Mesaj metnini seçtik. Cihazınızın kopyala komutunu kullanabilirsiniz.';
+  }
 });
 message.addEventListener('input', () => {
   message.setCustomValidity(message.value.trim() ? '' : 'Lütfen mesajınızı yazın.');
 });
-form.addEventListener('input', () => { feedback.textContent = ''; });
+form.addEventListener('input', () => {
+  feedback.textContent = '';
+  copyStatus.textContent = '';
+});
 form.addEventListener('submit', async event => {
   event.preventDefault();
   if (submitButton.disabled || form.elements.botcheck.checked) return;
   const data = new FormData(form);
-  draft.hidden = true;
+  draft.open = false;
+  copyStatus.textContent = '';
+  draft.inert = true;
   const fields = [form.elements.namedItem('name'), form.elements.email, message];
   fields.forEach(field => { field.readOnly = true; });
   submitButton.disabled = true;
@@ -47,19 +71,20 @@ form.addEventListener('submit', async event => {
     const result = await response.json();
     if (response.ok && result.success === true) {
       form.reset();
-      feedback.textContent = 'Mesajınız gönderildi. Teşekkür ederiz.';
+      feedback.textContent = 'Mesajınız iletilmek üzere kabul edildi. Teşekkür ederiz.';
     } else {
-      draft.hidden = false;
-      feedback.textContent = 'Gönderim onaylanmadı. Lütfen tekrar deneyin veya bize e-posta yazın.';
+      draft.open = true;
+      feedback.textContent = 'Form servisi gönderimi onaylamadı. Mesajınız hâlâ formda.';
     }
   } catch {
-    draft.hidden = false;
-    feedback.textContent = 'Gönderimi doğrulayamadık. Mesajınız formda duruyor. Bize doğrudan e-posta yazabilirsiniz.';
+    draft.open = true;
+    feedback.textContent = 'Gönderimi doğrulayamadık. Mesajınız hâlâ formda.';
   } finally {
     clearTimeout(timer);
+    draft.inert = false;
     fields.forEach(field => { field.readOnly = false; });
     submitButton.disabled = false;
-    submitButton.textContent = 'Mesajı gönder';
+    submitButton.textContent = draft.open ? 'Tekrar dene' : 'Mesajı gönder';
   }
 });
 

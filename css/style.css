@@ -86,7 +86,14 @@ form button {justify-self:start}
 .form-note {grid-column:1/-1; font-size:14px}
 .form-status {grid-column:1/-1; color:var(--ink)}
 .form-status:empty {display:none}
-.draft {grid-column:1/-1; text-decoration:underline; text-underline-offset:4px}
+.draft {grid-column:1/-1; font-size:14px}
+.draft summary {cursor:pointer; color:var(--muted); padding:10px 0}
+.draft[open] summary {color:var(--ink)}
+.draft-actions {display:flex; flex-wrap:wrap; gap:0 20px; margin-top:8px}
+.draft-actions button {color:var(--ink); background:none; border:0; padding:10px 0; min-height:44px; text-decoration:underline; text-underline-offset:4px}
+.draft-actions button:hover {color:var(--accent)}
+#copyStatus {color:var(--ink)}
+.form-status,.draft {overflow-wrap:anywhere}
 .form-status:not(:empty) {margin-top:12px}
 .btn:disabled {opacity:.7; cursor:wait}
 input,textarea {display:block; width:100%; margin-top:8px; background:var(--field); border:1px solid var(--border); border-radius:6px; padding:12px; font-size:16px; resize:vertical}
@@ -120,6 +127,7 @@ input,textarea {display:block; width:100%; margin-top:8px; background:var(--fiel
   article+article {margin-top:24px; padding-top:24px; border-top:1px solid var(--line)}
   h3 {font-size:21px; margin-bottom:8px}
   label,.form-note {display:block; margin-bottom:18px}
+  .draft {margin-top:16px}
   .footer-inner {flex-direction:column; gap:12px}
 }
 @media(prefers-reduced-motion:no-preference){html {scroll-behavior:smooth}}

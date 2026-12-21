@@ -171,7 +171,15 @@
           <p class="form-note">Adınız, e-posta adresiniz ve mesajınız Web3Forms üzerinden bize iletilir.</p>
           <button type="submit" class="btn">Mesajı gönder</button>
           <p class="form-status" role="status" aria-live="polite"></p>
-          <a class="draft" href="mailto:fiveinio@gmail.com" hidden>E-posta uygulamasında devam et ↗</a>
+          <details class="draft"><summary>Doğrudan e-posta ile gönder</summary>
+            <p>Mesajınızı aşağıdaki seçeneklerden biriyle açıp gönderimi e-posta hesabınızda tamamlayabilirsiniz.</p>
+            <div class="draft-actions">
+              <button type="button" id="gmailDraft">Gmail’de aç ↗</button>
+              <button type="button" id="emailDraft">E-posta uygulamasında aç</button>
+              <button type="button" id="copyMessage">Mesajı kopyala</button>
+            </div>
+            <p id="copyStatus" role="status"></p>
+          </details>
         </form>
       </div>
     </section>
