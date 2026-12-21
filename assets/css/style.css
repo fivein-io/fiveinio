@@ -207,7 +207,7 @@ dialog select {background:var(--field); color:var(--ink); font:inherit; font-siz
 }
 @media(prefers-reduced-motion:no-preference){
   .hero {overflow:hidden}
-  .hero-title-sweep {animation:hero-title-sweep 8s linear infinite}
+  .hero-title-sweep {animation:hero-title-sweep 14s linear infinite}
   .hero-title-sweep > span {
     --letter-progress:clamp(0, calc(var(--hero-title-progress) - var(--letter-offset)), 1);
     color:color-mix(in srgb, var(--ink), var(--orange) calc(var(--letter-progress) * 100%));
