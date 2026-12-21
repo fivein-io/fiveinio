@@ -21,7 +21,7 @@
   <meta property="og:image:alt" content="fiveinio — Software built for your business">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image:alt" content="fiveinio — Software built for your business">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://fiveinio.com/#organization","name":"fiveinio","url":"https://fiveinio.com/","email":"fiveinio@gmail.com","logo":"https://fiveinio.com/assets/images/brand.png"},{"@type":"TechArticle","headline":"Web or mobile app?","url":"https://fiveinio.com/en/guides/web-or-mobile/","description":"Choose where to start by looking at frequency of use, device features and connectivity.","inLanguage":"en","author":{"@id":"https://fiveinio.com/#organization"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://fiveinio.com/#organization","@type":"Organization","name":"fiveinio","url":"https://fiveinio.com/","description":"fiveinio is a software development team building web and mobile applications, custom business software, API integrations and user interfaces.","email":"fiveinio@gmail.com","logo":"https://fiveinio.com/assets/images/brand.png"},{"@id":"https://fiveinio.com/#website","@type":"WebSite","name":"fiveinio","url":"https://fiveinio.com/","inLanguage":["tr","en"],"publisher":{"@id":"https://fiveinio.com/#organization"}},{"@type":"WebPage","@id":"https://fiveinio.com/en/guides/web-or-mobile/#page","name":"Web or mobile app? | fiveinio","url":"https://fiveinio.com/en/guides/web-or-mobile/","description":"Choose where to start by looking at frequency of use, device features and connectivity.","inLanguage":"en","isPartOf":{"@id":"https://fiveinio.com/#website"},"publisher":{"@id":"https://fiveinio.com/#organization"},"mainEntity":{"@id":"https://fiveinio.com/en/guides/web-or-mobile/#article"}},{"@id":"https://fiveinio.com/en/guides/web-or-mobile/#article","@type":"TechArticle","headline":"Web or mobile app?","url":"https://fiveinio.com/en/guides/web-or-mobile/","description":"Choose where to start by looking at frequency of use, device features and connectivity.","inLanguage":"en","author":{"@id":"https://fiveinio.com/#organization"},"mainEntityOfPage":{"@id":"https://fiveinio.com/en/guides/web-or-mobile/#page"}}]}</script>
   <link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/manrope-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="/assets/images/logo.svg" type="image/svg+xml">
@@ -75,12 +75,15 @@
 
   <main class="container story" id="top">
       <a class="eyebrow" href="/en/#rehber">← Project guides</a>
-      <h1>Web or mobile app?<span>.</span></h1>
+      <h1>Web or mobile app?</h1>
       <p class="intro">Choose where to start by looking at frequency of use, device features and connectivity.</p>
-      <section><h2>Where does the user start?</h2><p>A guest scanning a code at a restaurant wants the menu immediately. A server taking orders every day needs to switch quickly between tables. The same business may need two different starting points.</p></section>
-<section><h2>Test the hardest condition first</h2><p>For field work, take a phone to the actual site. If the task requires notifications on a locked screen, barcode scanning or offline entries, test those features with a small prototype on the target devices.</p></section>
-<section><h2>Spend a week observing</h2><p>Record repeated tasks, devices and unfinished sessions. If people arrive through shared links, start with the web. If a daily task depends on device features, try a mobile prototype first.</p></section>
-
+      <section id="part-1"><h2>Which version should you start with?</h2><p>Start with the web for occasional tasks people access through a shared link. Try a mobile prototype first for frequent work that depends on device features. Using a phone alone does not require installing an app.</p></section>
+<section id="part-2"><h2>Where does the user start?</h2><p>A guest scanning a code at a restaurant wants the menu immediately. A server taking orders every day needs to switch quickly between tables. The same business may need two different starting points.</p></section>
+<section id="part-3"><h2>Test the hardest condition first</h2><p>For field work, take a phone to the actual site. If the task requires notifications on a locked screen, barcode scanning or offline entries, test those features with a small prototype on the target devices.</p></section>
+<section id="part-4"><h2>Spend a week observing</h2><p>Record repeated tasks, devices and unfinished sessions. If people arrive through shared links, start with the web. If a daily task depends on device features, try a mobile prototype first.</p></section>
+<table class="comparison"><caption>Choosing a first prototype</caption>
+    <thead><tr><th scope="col">Task</th><th scope="col">Start with</th><th scope="col">Check first</th></tr></thead>
+    <tbody><tr><th scope="row">Book from a shared link</th><td>Web</td><td>Can a guest book without an account?</td></tr><tr><th scope="row">Record a repair offline</th><td>Mobile</td><td>Does a saved note survive a restart?</td></tr><tr><th scope="row">Compare monthly reports</th><td>Web</td><td>Can two periods be compared side by side?</td></tr></tbody></table>
       <a class="btn" href="/en/#iletisim">Discuss your project <span aria-hidden="true">↗</span></a>
       <a class="reading" href="/en/services/mobile-apps/"><span>Mobile apps</span> <span aria-hidden="true">↗</span></a>
     </main>
@@ -91,7 +94,7 @@
         <svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>
         <span class="wordmark">fivein<b>io</b></span>
       </span>
-      <nav class="footlinks"><a href="/en/#sss">FAQ</a><a href="/en/privacy/">Privacy</a><a href="/en/#iletisim">Contact</a></nav>
+      <nav class="footlinks"><a href="/en/about/">About</a><a href="/en/#sss">FAQ</a><a href="/en/privacy/">Privacy</a><a href="/en/#iletisim">Contact</a></nav>
       <p>© <span id="year"></span> fiveinio. All rights reserved.</p>
     </div>
   </footer>

@@ -21,7 +21,7 @@
   <meta property="og:image:alt" content="fiveinio — İşinize özel yazılım çözümleri">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image:alt" content="fiveinio — İşinize özel yazılım çözümleri">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://fiveinio.com/#organization","name":"fiveinio","url":"https://fiveinio.com/","email":"fiveinio@gmail.com","logo":"https://fiveinio.com/assets/images/brand.png"},{"@type":"TechArticle","headline":"API entegrasyonunu planlamak","url":"https://fiveinio.com/tr/rehber/api-entegrasyon-plani/","description":"İki sistemi bağlamadan önce sipariş verisi, tekrar eden kayıtlar ve hatalardan sorumlu ekip hakkında anlaşın.","inLanguage":"tr","author":{"@id":"https://fiveinio.com/#organization"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://fiveinio.com/#organization","@type":"Organization","name":"fiveinio","url":"https://fiveinio.com/","description":"fiveinio, işletmeler için web ve mobil uygulamalar geliştiren, özel yazılım, API entegrasyonu ve arayüz tasarımı hizmetleri sunan bir yazılım ekibidir.","email":"fiveinio@gmail.com","logo":"https://fiveinio.com/assets/images/brand.png"},{"@id":"https://fiveinio.com/#website","@type":"WebSite","name":"fiveinio","url":"https://fiveinio.com/","inLanguage":["tr","en"],"publisher":{"@id":"https://fiveinio.com/#organization"}},{"@type":"WebPage","@id":"https://fiveinio.com/tr/rehber/api-entegrasyon-plani/#page","name":"API entegrasyonunu planlamak | fiveinio","url":"https://fiveinio.com/tr/rehber/api-entegrasyon-plani/","description":"İki sistemi bağlamadan önce sipariş verisi, tekrar eden kayıtlar ve hatalardan sorumlu ekip hakkında anlaşın.","inLanguage":"tr","isPartOf":{"@id":"https://fiveinio.com/#website"},"publisher":{"@id":"https://fiveinio.com/#organization"},"mainEntity":{"@id":"https://fiveinio.com/tr/rehber/api-entegrasyon-plani/#article"}},{"@id":"https://fiveinio.com/tr/rehber/api-entegrasyon-plani/#article","@type":"TechArticle","headline":"API entegrasyonunu planlamak","url":"https://fiveinio.com/tr/rehber/api-entegrasyon-plani/","description":"İki sistemi bağlamadan önce sipariş verisi, tekrar eden kayıtlar ve hatalardan sorumlu ekip hakkında anlaşın.","inLanguage":"tr","author":{"@id":"https://fiveinio.com/#organization"},"mainEntityOfPage":{"@id":"https://fiveinio.com/tr/rehber/api-entegrasyon-plani/#page"}}]}</script>
   <link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/manrope-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="/assets/images/logo.svg" type="image/svg+xml">
@@ -77,10 +77,13 @@
       <a class="eyebrow" href="/#rehber">← Proje rehberleri</a>
       <h1>API entegrasyonunu planlamak<span>.</span></h1>
       <p class="intro">İki sistemi bağlamadan önce sipariş verisi, tekrar eden kayıtlar ve hatalardan sorumlu ekip hakkında anlaşın.</p>
-      <section><h2>Örnek bir kayıt seçin</h2><p>Bir mağaza siparişini muhasebeye aktaracağınızı düşünün. Gerçek kişi bilgisi içermeyen bir örnek hazırlayın. Sipariş numarası, para birimi, vergi ve indirim alanlarının iki sistemdeki karşılıklarını yan yana yazın.</p></section>
-<section><h2>Yanıt gelmezse ne olacak?</h2><p>Muhasebe sistemi faturayı oluşturmuş ancak yanıt yolda kaybolmuş olabilir. Aynı sipariş için tekrar işlem yapmadan önce mevcut kaydı nasıl bulacağınızı belirleyin. Test ortamında aynı bildirimi iki defa gönderip tek fatura oluştuğunu doğrulayın.</p></section>
-<section><h2>Gün sonu kontrolünü tasarlayın</h2><p>Gün sonunda sipariş sayısını, iptalleri ve para birimine göre toplamı karşılaştırın. Uyuşmazlık olduğunda ekibin hangi kayıtları göreceğini ve işlemi kimin yeniden başlatacağını yazın.</p></section>
-
+      <section id="part-1"><h2>Bir entegrasyonu kabul etmek için neyi test etmeli?</h2><p>En az üç senaryo deneyin. Normal siparişte tek fatura oluşmalı. Aynı bildirim tekrarlandığında sayı değişmemeli. İptal edilen siparişin durumu iki sistemde de izlenebilmeli. Her testi aynı örnek sipariş numarası üzerinden takip edin.</p></section>
+<section id="part-2"><h2>Örnek bir kayıt seçin</h2><p>Bir mağaza siparişini muhasebeye aktaracağınızı düşünün. Gerçek kişi bilgisi içermeyen bir örnek hazırlayın. Sipariş numarası, para birimi, vergi ve indirim alanlarının iki sistemdeki karşılıklarını yan yana yazın.</p></section>
+<section id="part-3"><h2>Yanıt gelmezse ne olacak?</h2><p>Muhasebe sistemi faturayı oluşturmuş ancak yanıt yolda kaybolmuş olabilir. Aynı sipariş için tekrar işlem yapmadan önce mevcut kaydı nasıl bulacağınızı belirleyin. Test ortamında aynı bildirimi iki defa gönderip tek fatura oluştuğunu doğrulayın.</p></section>
+<section id="part-4"><h2>Gün sonu kontrolünü tasarlayın</h2><p>Gün sonunda sipariş sayısını, iptalleri ve para birimine göre toplamı karşılaştırın. Uyuşmazlık olduğunda ekibin hangi kayıtları göreceğini ve işlemi kimin yeniden başlatacağını yazın.</p></section>
+<table class="comparison"><caption>Örnek test siparişi A-104</caption>
+    <thead><tr><th scope="col">Girdi</th><th scope="col">Beklenen sonuç</th><th scope="col">Kontrol</th></tr></thead>
+    <tbody><tr><th scope="row">120 TL ödeme</th><td>Bir fatura</td><td>Toplam 120 TL</td></tr><tr><th scope="row">Aynı ödeme bildirimi</th><td>Yeni fatura yok</td><td>Toplam hâlâ 120 TL</td></tr><tr><th scope="row">Tam iade</th><td>Bağlı iade kaydı</td><td>Net toplam 0 TL</td></tr></tbody></table>
       <a class="btn" href="/#iletisim">Projenizi konuşalım <span aria-hidden="true">↗</span></a>
       <a class="reading" href="/tr/hizmetler/api-entegrasyonu/"><span>API ve entegrasyon</span> <span aria-hidden="true">↗</span></a>
     </main>
@@ -91,7 +94,7 @@
         <svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>
         <span class="wordmark">fivein<b>io</b></span>
       </span>
-      <nav class="footlinks"><a href="/#sss">SSS</a><a href="/tr/gizlilik/">Gizlilik</a><a href="/#iletisim">İletişim</a></nav>
+      <nav class="footlinks"><a href="/tr/hakkimizda/">Hakkımızda</a><a href="/#sss">SSS</a><a href="/tr/gizlilik/">Gizlilik</a><a href="/#iletisim">İletişim</a></nav>
       <p>© <span id="year"></span> fiveinio. Tüm hakları saklıdır.</p>
     </div>
   </footer>

@@ -34,7 +34,22 @@ export const tr = [
     'İletişim ve teklif talepleri','Adınızı, e-posta adresinizi ve mesajınızı talebinizi değerlendirmek ve yanıtlamak için kullanırız. Teklif aracındaki seçimler önce düzenleyebileceğiniz bir metne dönüşür. Gönder düğmesine bastığınızda form Web3Forms üzerinden fiveinio@gmail.com adresine iletilir. Lütfen parola veya hassas kişisel bilgi paylaşmayın.',
     'Doğrudan e-posta','Gmail veya e-posta uygulamanızı seçerseniz taslak, yazdığınız bilgilerle o uygulamada açılır. Gönderimi orada tamamlarsınız. Gmail seçeneği taslak metnini Google’a bir bağlantı içinde iletir ve bu bağlantı tarayıcı geçmişinde görünebilir.',
     'Saklama ve hizmet sağlayıcılar','Site GitHub Pages üzerinde barındırılır. Barındırma ve form sağlayıcıları istekleri işlerken teknik bağlantı verilerini alabilir. Yazışmalar Gmail hesabına ulaşır. Site, tema seçiminizi tarayıcınızın yerel depolamasına kaydeder. Bu tercihi site verilerini temizleyerek silebilirsiniz. Sitede ziyaretçi analizi veya reklam izleme kodu kullanmıyoruz.',
-    'Bilgi ve talepler','Verilerinizle ilgili bilgi almak, düzeltme veya silme talebinde bulunmak için aşağıdaki adresten fiveinio ile iletişime geçebilirsiniz.']
+    'Bilgi ve talepler','Verilerinizle ilgili bilgi almak, düzeltme veya silme talebinde bulunmak için aşağıdaki adresten fiveinio ile iletişime geçebilirsiniz.'],
+  ['hakkimizda','fiveinio hakkında','fiveinio, işletmeler için web ve mobil uygulamalar geliştiren, özel yazılım, API entegrasyonu ve arayüz tasarımı hizmetleri sunan bir yazılım ekibidir.',
+    'Hangi işlerde birlikte çalışabiliriz?', 'Müşterileriniz için bir sipariş portalı, saha ekibiniz için bir mobil uygulama veya çalışanlarınız için bir onay sistemi geliştirebiliriz. Mevcut ürününüzü inceler, yeni bir ekranın veya sistemler arasında veri aktarımının sorunu çözüp çözemeyeceğini değerlendiririz.',
+    'Bir projeye nasıl başlıyoruz?', 'Günlük işinizden bir örnek seçiyoruz. İşlemi kimin başlattığını, hangi bilginin nerede tutulduğunu ve hangi adımın zaman aldığını çıkarıyoruz. İlk sürümün kapsamını bu örneğe göre belirliyor, geliştirme boyunca çalışan sürümleri paylaşıyoruz.',
+    'Nasıl teklif alabilirim?', 'İletişim bölümünde teklif talebi hazırlayabilir veya doğrudan fiveinio@gmail.com adresine yazabilirsiniz. Hedefinizi, mevcut araçlarınızı ve varsa teslim tarihinizi belirtin. Müşteri kaydı veya erişim bilgisi paylaşmanız gerekmez.']
+];
+
+export const answersTR = [
+  ['Kurumsal site mi, müşteri portalı mı gerekli?', 'Ürünlerinizi tanıtmak ve talep toplamak için kurumsal site yeterli olabilir. Müşteriler yalnızca kendilerine ait fiyatları, siparişleri veya belgeleri görecekse oturum açma ve yetki kontrolü olan bir portal gerekir. fiveinio her iki yapıyı da geliştirir.'],
+  ['Saha uygulaması internet olmadan çalışabilir mi?', 'Evet, bağlantısız kullanılacak görevler önceden belirlenirse. Örneğin teknisyen cihazına indirdiği iş emrine not ekleyebilir. Aynı kaydı ofisteki bir çalışan da değiştirdiyse, bağlantı geri geldiğinde çakışmayı kimin çözeceği tanımlanmalıdır.'],
+  ['Hazır program yerine ne zaman özel yazılım gerekir?', 'Birden fazla ekip aynı bilgiyi ayrı tablolara giriyorsa önce mevcut programın ayarlarını ve bağlantı seçeneklerini inceleyin. Sorun şirkete özgü teklif, iskonto veya onay kurallarından kaynaklanıyorsa bu adım için özel bir modül geliştirmek yeterli olabilir.'],
+  ['Mevcut iki program birbirine bağlanabilir mi?', 'Bağlantı için ilk sistemden gerekli verinin okunabilmesi ve ikinci sisteme yazılabilmesi gerekir. Örneğin siparişleri muhasebeye aktarmak için mağazanın sipariş okuma ve muhasebe programının belge oluşturma izinlerini birlikte kontrol ederiz.'],
+  ['Kod yazılmadan önce hangi ekranlar denenebilir?', 'Tıklanabilir bir prototiple giriş, arama, seçim, onay ve hata adımları denenebilir. Örneğin randevu değişikliğinde kullanıcının doğru günü bulup bulamadığını ölçebilirsiniz. Gerçek takvimde yer ayırmak için ayrıca sistem bağlantısı gerekir.'],
+  null,
+  ['Hangi durumda hangi sürümle başlamalı?', 'Ara sıra kullanılan ve bağlantı üzerinden paylaşılan işlemler için önce web uygulamasını deneyin. İş gün içinde sürekli tekrarlanıyorsa ve cihaz özellikleri kritikse mobil prototiple başlayın. Telefonla erişim tek başına mağazadan indirilen bir uygulama gerektirmez.'],
+  ['Bir entegrasyonu kabul etmek için neyi test etmeli?', 'En az üç senaryo deneyin. Normal siparişte tek fatura oluşmalı. Aynı bildirim tekrarlandığında sayı değişmemeli. İptal edilen siparişin durumu iki sistemde de izlenebilmeli. Her testi aynı örnek sipariş numarası üzerinden takip edin.']
 ];
 
 export const faqTR = [

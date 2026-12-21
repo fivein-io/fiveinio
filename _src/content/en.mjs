@@ -33,7 +33,22 @@
     'Enquiries and project briefs','We use your name, email and message to review and respond to your enquiry. The project planner creates editable text first. When you submit the form, Web3Forms forwards it to fiveinio@gmail.com. Please leave out passwords and sensitive personal information.',
     'Direct email','Opening a draft passes your details to Gmail or your chosen mail app. You finish sending it there. The Gmail option sends the draft to Google in a link which may appear in browser history.',
     'Storage and providers','GitHub Pages hosts this site. Hosting and form providers may receive technical connection data when handling requests. Correspondence reaches our Gmail account. We save your theme preference in browser local storage. Clear site data to remove it. This site uses no visitor analytics or advertising trackers.',
-    'Your requests','To ask about your information or request a correction or deletion, contact fiveinio at the address below.']
+    'Your requests','To ask about your information or request a correction or deletion, contact fiveinio at the address below.'],
+  ['about','About fiveinio','fiveinio is a software development team building web and mobile applications, custom business software, API integrations and user interfaces.',
+    'What can we build together?', 'We can build an ordering portal for customers, a field service app for technicians or an approval tool for employees. For an existing product, we look at whether a new screen or a link between systems could solve the problem.',
+    'How do projects start?', 'We pick one task from your working day. We identify who starts it, where the information lives and which step takes time. We agree on the first release around that example and share working versions throughout development.',
+    'How can I request a quote?', 'Use the project planner in the contact section or write to fiveinio@gmail.com. Include your goal, current tools and any deadline. Leave out customer records and credentials.']
+];
+
+export const answersEN = [
+  ['Do you need a website or a customer portal?', 'A website can introduce products and collect enquiries. If customers need to see their own pricing, orders or documents, a portal with sign-in and access controls is a better fit. fiveinio develops both.'],
+  ['Can a field service app work offline?', 'Yes, if you define which tasks must work offline. A technician can add notes to a previously downloaded work order. If an office colleague also changes that order, decide who resolves the conflict when the device reconnects.'],
+  ['When is custom software worth considering?', 'If several teams enter the same information into separate spreadsheets, check the settings and integration options in your existing tools first. If your quoting, discount or approval rules are unique, a small custom module may be enough.'],
+  ['Can two existing applications exchange data?', 'One system must let you read the relevant data and the other must let you write it. For example, to transfer orders to accounting, we check both the store’s permission to read orders and the accounting system’s permission to create documents.'],
+  ['What can a prototype test before development?', 'A clickable prototype can test sign-in, search, selection, confirmation and error recovery. For example, you can observe whether someone finds the correct day when rescheduling. Reserving a real appointment still requires a calendar integration.'],
+  null,
+  ['Which version should you start with?', 'Start with the web for occasional tasks people access through a shared link. Try a mobile prototype first for frequent work that depends on device features. Using a phone alone does not require installing an app.'],
+  ['What should an integration acceptance test cover?', 'Try three cases. A normal order creates one invoice. A repeated notification leaves the count unchanged. A cancellation can be traced in both systems. Follow the same sample order ID through each step.']
 ];
 export const faqEN = [
   ['What do I need for a quote?', 'Tell us who will use the product, which task you want to improve and any target date. The project planner helps put those details together.'],

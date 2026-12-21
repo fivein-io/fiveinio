@@ -21,7 +21,7 @@
   <meta property="og:image:alt" content="fiveinio — Software built for your business">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image:alt" content="fiveinio — Software built for your business">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://fiveinio.com/#organization","name":"fiveinio","url":"https://fiveinio.com/","email":"fiveinio@gmail.com","logo":"https://fiveinio.com/assets/images/brand.png"},{"@type":"TechArticle","headline":"Planning an API integration","url":"https://fiveinio.com/en/guides/planning-api-integrations/","description":"Agree on order data, duplicates and who handles failures before connecting two systems.","inLanguage":"en","author":{"@id":"https://fiveinio.com/#organization"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://fiveinio.com/#organization","@type":"Organization","name":"fiveinio","url":"https://fiveinio.com/","description":"fiveinio is a software development team building web and mobile applications, custom business software, API integrations and user interfaces.","email":"fiveinio@gmail.com","logo":"https://fiveinio.com/assets/images/brand.png"},{"@id":"https://fiveinio.com/#website","@type":"WebSite","name":"fiveinio","url":"https://fiveinio.com/","inLanguage":["tr","en"],"publisher":{"@id":"https://fiveinio.com/#organization"}},{"@type":"WebPage","@id":"https://fiveinio.com/en/guides/planning-api-integrations/#page","name":"Planning an API integration | fiveinio","url":"https://fiveinio.com/en/guides/planning-api-integrations/","description":"Agree on order data, duplicates and who handles failures before connecting two systems.","inLanguage":"en","isPartOf":{"@id":"https://fiveinio.com/#website"},"publisher":{"@id":"https://fiveinio.com/#organization"},"mainEntity":{"@id":"https://fiveinio.com/en/guides/planning-api-integrations/#article"}},{"@id":"https://fiveinio.com/en/guides/planning-api-integrations/#article","@type":"TechArticle","headline":"Planning an API integration","url":"https://fiveinio.com/en/guides/planning-api-integrations/","description":"Agree on order data, duplicates and who handles failures before connecting two systems.","inLanguage":"en","author":{"@id":"https://fiveinio.com/#organization"},"mainEntityOfPage":{"@id":"https://fiveinio.com/en/guides/planning-api-integrations/#page"}}]}</script>
   <link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/manrope-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="/assets/images/logo.svg" type="image/svg+xml">
@@ -77,10 +77,13 @@
       <a class="eyebrow" href="/en/#rehber">← Project guides</a>
       <h1>Planning an API integration<span>.</span></h1>
       <p class="intro">Agree on order data, duplicates and who handles failures before connecting two systems.</p>
-      <section><h2>Pick a sample record</h2><p>Imagine sending shop orders to accounting. Create a sample without personal information. Write down matching fields for order ID, currency, tax and discounts in both systems.</p></section>
-<section><h2>What if the reply goes missing?</h2><p>Accounting may have created an invoice even if its reply was lost. Decide how to find that record before retrying. In a test environment, send the same notification twice and check that only one invoice exists.</p></section>
-<section><h2>Plan the daily check</h2><p>Compare order counts, cancellations and totals by currency at the end of the day. Specify which records staff should see when totals differ and who can restart an operation.</p></section>
-
+      <section id="part-1"><h2>What should an integration acceptance test cover?</h2><p>Try three cases. A normal order creates one invoice. A repeated notification leaves the count unchanged. A cancellation can be traced in both systems. Follow the same sample order ID through each step.</p></section>
+<section id="part-2"><h2>Pick a sample record</h2><p>Imagine sending shop orders to accounting. Create a sample without personal information. Write down matching fields for order ID, currency, tax and discounts in both systems.</p></section>
+<section id="part-3"><h2>What if the reply goes missing?</h2><p>Accounting may have created an invoice even if its reply was lost. Decide how to find that record before retrying. In a test environment, send the same notification twice and check that only one invoice exists.</p></section>
+<section id="part-4"><h2>Plan the daily check</h2><p>Compare order counts, cancellations and totals by currency at the end of the day. Specify which records staff should see when totals differ and who can restart an operation.</p></section>
+<table class="comparison"><caption>Example test order A-104</caption>
+    <thead><tr><th scope="col">Input</th><th scope="col">Expected result</th><th scope="col">Check</th></tr></thead>
+    <tbody><tr><th scope="row">Payment of €120</th><td>One invoice</td><td>Total is €120</td></tr><tr><th scope="row">Same payment again</th><td>No extra invoice</td><td>Total is still €120</td></tr><tr><th scope="row">Full refund</th><td>Linked refund record</td><td>Net total is €0</td></tr></tbody></table>
       <a class="btn" href="/en/#iletisim">Discuss your project <span aria-hidden="true">↗</span></a>
       <a class="reading" href="/en/services/api-integration/"><span>API integration</span> <span aria-hidden="true">↗</span></a>
     </main>
@@ -91,7 +94,7 @@
         <svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>
         <span class="wordmark">fivein<b>io</b></span>
       </span>
-      <nav class="footlinks"><a href="/en/#sss">FAQ</a><a href="/en/privacy/">Privacy</a><a href="/en/#iletisim">Contact</a></nav>
+      <nav class="footlinks"><a href="/en/about/">About</a><a href="/en/#sss">FAQ</a><a href="/en/privacy/">Privacy</a><a href="/en/#iletisim">Contact</a></nav>
       <p>© <span id="year"></span> fiveinio. All rights reserved.</p>
     </div>
   </footer>

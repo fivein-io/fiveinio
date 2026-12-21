@@ -2,6 +2,10 @@ import { readFileSync, existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
 const domain = 'https://fiveinio.com';
+const robots = readFileSync('robots.txt','utf8');
+assert(robots.includes('Sitemap: '+domain+'/sitemap.xml'));
+assert.match(robots,/User-agent: \*\s+Allow: \/\s/);
+assert.doesNotMatch(robots,/^Disallow:\s*\//im);
 const paths = [...readFileSync('sitemap.xml','utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
 assert.equal(paths.length,new Set(paths).size);
 const file = path => '.' + path + (path.endsWith('/') ? 'index.html' : '');
@@ -17,6 +21,21 @@ for (const path of [...paths,'/404.html']) {
   }
   if(path==='/404.html') continue;
   const graph = JSON.parse(page.match(/application\/ld\+json">(.+?)<\/script>/)[1]);
+  assert.doesNotMatch(page,/noindex|nosnippet|nofollow/i);
+  const [org,site,web,entity] = graph['@graph'];
+  assert.equal(web.url,domain+path);
+  assert.equal(web.isPartOf['@id'],site['@id']);
+  if(org.makesOffer) {
+    assert(page.includes(org.description));
+    for (const offer of org.makesOffer) {
+      assert(page.includes('href="'+new URL(offer.itemOffered.url).pathname+'"'));
+    }
+  }
+  if(entity) {
+    assert.equal(entity['@id'],web.mainEntity['@id']);
+    assert.equal((entity.provider || entity.author)['@id'],org['@id']);
+    assert(page.includes(entity.description));
+  }
   assert(existsSync(file(new URL(graph['@graph'][0].logo).pathname)));
   assert(page.includes('rel="canonical" href="'+domain+path+'"'));
   const alternate = page.match(/class="language".*?href="([^"]+)"/)[1];

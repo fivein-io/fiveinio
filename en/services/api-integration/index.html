@@ -21,7 +21,7 @@
   <meta property="og:image:alt" content="fiveinio — Software built for your business">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image:alt" content="fiveinio — Software built for your business">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://fiveinio.com/#organization","name":"fiveinio","url":"https://fiveinio.com/","email":"fiveinio@gmail.com","logo":"https://fiveinio.com/assets/images/brand.png"},{"@type":"Service","name":"API integration","url":"https://fiveinio.com/en/services/api-integration/","description":"Connect payment, shipping and accounting systems.","provider":{"@id":"https://fiveinio.com/#organization"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://fiveinio.com/#organization","@type":"Organization","name":"fiveinio","url":"https://fiveinio.com/","description":"fiveinio is a software development team building web and mobile applications, custom business software, API integrations and user interfaces.","email":"fiveinio@gmail.com","logo":"https://fiveinio.com/assets/images/brand.png"},{"@id":"https://fiveinio.com/#website","@type":"WebSite","name":"fiveinio","url":"https://fiveinio.com/","inLanguage":["tr","en"],"publisher":{"@id":"https://fiveinio.com/#organization"}},{"@type":"WebPage","@id":"https://fiveinio.com/en/services/api-integration/#page","name":"API integration | fiveinio","url":"https://fiveinio.com/en/services/api-integration/","description":"Connect payment, shipping and accounting systems.","inLanguage":"en","isPartOf":{"@id":"https://fiveinio.com/#website"},"publisher":{"@id":"https://fiveinio.com/#organization"},"mainEntity":{"@id":"https://fiveinio.com/en/services/api-integration/#service"}},{"@id":"https://fiveinio.com/en/services/api-integration/#service","@type":"Service","name":"API integration","serviceType":"API integration","description":"Connect payment, shipping and accounting systems.","url":"https://fiveinio.com/en/services/api-integration/","provider":{"@id":"https://fiveinio.com/#organization"}}]}</script>
   <link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/manrope-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="/assets/images/logo.svg" type="image/svg+xml">
@@ -77,9 +77,10 @@
       <a class="eyebrow" href="/en/#hizmetler">← Services</a>
       <h1>API integration<span>.</span></h1>
       <p class="intro">Connect payment, shipping and accounting systems.</p>
-      <section><h2>Following an order</h2><p>A payment confirmation might trigger an accounting entry and a shipping label. We identify which system owns each piece of information.</p></section>
-<section><h2>Handling duplicates</h2><p>We track transaction identifiers to avoid creating a second invoice when a payment notification arrives twice. We plan retries for temporary failures and manual review for missing details.</p></section>
-<section><h2>Ongoing checks</h2><p>We compare totals in both systems using sample transactions. We document who monitors pending items and how to correct failed records.</p></section>
+      <section id="part-1"><h2>Can two existing applications exchange data?</h2><p>One system must let you read the relevant data and the other must let you write it. For example, to transfer orders to accounting, we check both the store’s permission to read orders and the accounting system’s permission to create documents.</p></section>
+<section id="part-2"><h2>Following an order</h2><p>A payment confirmation might trigger an accounting entry and a shipping label. We identify which system owns each piece of information.</p></section>
+<section id="part-3"><h2>Handling duplicates</h2><p>We track transaction identifiers to avoid creating a second invoice when a payment notification arrives twice. We plan retries for temporary failures and manual review for missing details.</p></section>
+<section id="part-4"><h2>Ongoing checks</h2><p>We compare totals in both systems using sample transactions. We document who monitors pending items and how to correct failed records.</p></section>
 
       <a class="btn" href="/en/?plan=3#iletisim">Plan a project <span aria-hidden="true">↗</span></a>
       <a class="reading" href="/en/guides/planning-api-integrations/"><span>Planning an API integration</span> <span aria-hidden="true">↗</span></a>
@@ -91,7 +92,7 @@
         <svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>
         <span class="wordmark">fivein<b>io</b></span>
       </span>
-      <nav class="footlinks"><a href="/en/#sss">FAQ</a><a href="/en/privacy/">Privacy</a><a href="/en/#iletisim">Contact</a></nav>
+      <nav class="footlinks"><a href="/en/about/">About</a><a href="/en/#sss">FAQ</a><a href="/en/privacy/">Privacy</a><a href="/en/#iletisim">Contact</a></nav>
       <p>© <span id="year"></span> fiveinio. All rights reserved.</p>
     </div>
   </footer>

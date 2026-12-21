@@ -204,3 +204,16 @@ dialog select {background:var(--field); color:var(--ink); font:inherit; font-siz
     @keyframes enter {from {opacity:.65;transform:translateY(12px)} to {opacity:1;transform:none}}
   }
 }
+
+.footlinks {flex-wrap:wrap; justify-content:center; gap:12px 18px}
+.rows p a {text-decoration:underline; text-underline-offset:4px}
+.comparison {width:100%; border-collapse:collapse; text-align:left; margin:12px 0 28px}
+.comparison caption {text-align:left; font-size:21px; font-weight:700; margin-bottom:16px}
+.comparison th,.comparison td {border-bottom:1px solid var(--line); padding:14px 8px; vertical-align:top}
+.comparison thead {background:var(--panel); color:var(--accent)}
+.comparison td {color:var(--lead)}
+@media(max-width:540px){
+  .comparison {font-size:14px; line-height:1.55; table-layout:fixed; overflow-wrap:anywhere; hyphens:auto}
+  .comparison th,.comparison td {padding:12px 4px}
+  .comparison :is(td,th):last-child {width:40%}
+}
