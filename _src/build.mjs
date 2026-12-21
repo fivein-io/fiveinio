@@ -14,6 +14,10 @@ function pathFor(english,i) {
   return base + section + (english ? en : tr)[i][0] + '/';
 }
 const arrow = '<span aria-hidden="true">↗</span>';
+const titlePhrase = [...'yazılım çözümleri'];
+const titleLetters = titlePhrase.map((letter, index) => letter === ' ' ? letter :
+  `<span style="--letter-offset:${titlePhrase.length - index - 1}">${letter}</span>`).join('');
+const turkishTitleLine = `<span class="hero-title-sweep" style="--sweep-length:${titlePhrase.length}">${titleLetters}</span>`;
 
 for (const english of [false,true]) {
   const t = (a,b) => english ? b : a;
@@ -90,7 +94,8 @@ for (const english of [false,true]) {
     const alternate = `<a class="language" lang="${t('en','tr')}" aria-label="${t('English','Türkçe')}" href="${pathFor(!english,i)}">${t('EN','TR')}</a>`;
     const language = `<div class="languages">${english ? alternate + current : current + alternate}</div>`;
     const extra=i===-1?'<script defer src="/assets/js/planner.js"></script>':'';
-    const fields={lang,head,home,language,nav,cta,planner,privacy,footer,extra};
+    const titleLine = t(turkishTitleLine, 'for your business');
+    const fields={lang,head,home,language,nav,cta,planner,privacy,footer,extra,titleLine};
     let html=template;
     if(i>=0) html=html.replace(/<main[^]*?<\/main>/,detail(i));
     if(error) html=html.replace(/<main[^]*?<\/main>/,`<main class="hero"><canvas id="landscape" aria-hidden="true"></canvas><div class="container">
