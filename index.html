@@ -118,17 +118,19 @@
           <p><a class="mail" href="mailto:fiveinio@gmail.com">fiveinio@gmail.com</a></p>
         </div>
 
-        <form class="form" id="contactForm">
+        <form class="form" id="contactForm" action="https://formsubmit.co/fiveinio@gmail.com" method="post">
+          <input type="hidden" name="_subject" value="fiveinio | Yeni iletişim mesajı">
           <label>Adınız
-            <input type="text" name="name" autocomplete="name" required>
+            <input type="text" name="name" autocomplete="name" maxlength="100" pattern=".*\S.*" required>
           </label>
           <label>E-posta
             <input type="email" name="email" autocomplete="email" required>
           </label>
           <label>Mesajınız
-            <textarea name="message" rows="5" required></textarea>
+            <textarea name="message" rows="5" maxlength="5000" required></textarea>
           </label>
-          <button type="submit" class="btn">E-posta uygulamasında aç ↗</button>
+          <p class="form-note">Adınız, e-posta adresiniz ve mesajınız FormSubmit üzerinden bize iletilir.</p>
+          <button type="submit" class="btn">Mesajı gönder <span aria-hidden="true">↗</span></button>
         </form>
       </div>
     </section>

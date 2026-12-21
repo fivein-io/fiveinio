@@ -14,12 +14,10 @@ document.addEventListener('keydown', event => {
   }
 });
 document.querySelector('#year').textContent = new Date().getFullYear();
-document.querySelector('#contactForm').onsubmit = event => {
-  event.preventDefault();
-  const data = new FormData(event.target);
-  const body = data.get('message') + '\n\n' + data.get('name') + ' (' + data.get('email') + ')';
-  location.href = document.querySelector('.mail').href + '?subject=Proje&body=' + encodeURIComponent(body);
-};
+const message = document.querySelector('#contactForm textarea');
+message.addEventListener('input', () => {
+  message.setCustomValidity(message.value.trim() ? '' : 'Lütfen mesajınızı yazın.');
+});
 
 // Draw successive contour lines from the horizon towards the foreground.
 const canvas = document.querySelector('#landscape');

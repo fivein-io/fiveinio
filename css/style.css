@@ -83,6 +83,7 @@ li+li {margin-top:24px; padding-top:24px; border-top:1px solid var(--line)}
 form {display:grid; grid-template-columns:1fr 1fr; gap:20px; font-size:15px}
 label:last-of-type,form button {grid-column:1/-1}
 form button {justify-self:start}
+.form-note {grid-column:1/-1; font-size:14px}
 input,textarea {display:block; width:100%; margin-top:8px; background:var(--field); border:1px solid var(--border); border-radius:6px; padding:12px; font-size:16px; resize:vertical}
 .footer-inner {padding:32px 0; font-size:14px}
 @media(max-width:1050px){
@@ -113,7 +114,7 @@ input,textarea {display:block; width:100%; margin-top:8px; background:var(--fiel
   article svg {position:absolute; left:0; width:28px}
   article+article {margin-top:24px; padding-top:24px; border-top:1px solid var(--line)}
   h3 {font-size:21px; margin-bottom:8px}
-  label {display:block; margin-bottom:18px}
+  label,.form-note {display:block; margin-bottom:18px}
   .footer-inner {flex-direction:column; gap:12px}
 }
 @media(prefers-reduced-motion:no-preference){html {scroll-behavior:smooth}}
