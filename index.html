@@ -6,6 +6,13 @@
   <title>fiveinio · Yazılım geliştirme</title>
   <meta name="description" content="fiveinio, işletmeler için web ve mobil uygulamalar geliştirir. Özel yazılım, API entegrasyonu ve arayüz tasarımı hizmetleri sunar.">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <script>
+    try {
+      if (localStorage.getItem('fiveinio-theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+      }
+    } catch { /* Storage may be disabled. */ }
+  </script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -24,6 +31,15 @@
         <span class="wordmark">fivein<b>io</b></span>
       </a>
 
+      <button class="theme" type="button" aria-label="Açık tema" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <g class="sun">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+          </g>
+          <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+        </svg>
+      </button>
       <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav" aria-label="Menüyü aç">
         <span></span><span></span><span></span>
       </button>

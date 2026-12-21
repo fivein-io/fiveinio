@@ -39,19 +39,21 @@ function drawLandscape() {
   ctx.arc(w * center, h * .365, radius, 0, Math.PI * 2);
   ctx.fill();
 
+  const contour = getComputedStyle(canvas).getPropertyValue('--contour').trim();
   const ink = ctx.createLinearGradient(0, 0, w, 0);
-  ink.addColorStop(0, '#ffffff12');
-  ink.addColorStop(mobile ? .22 : .48, '#ffffff40');
-  ink.addColorStop(center, '#ffffffbd');
-  ink.addColorStop(1, '#ffffff60');
+  ink.addColorStop(0, contour + '16');
+  ink.addColorStop(mobile ? .22 : .48, contour + '48');
+  ink.addColorStop(center, contour + 'c2');
+  ink.addColorStop(1, contour + '80');
   const hill = x => Math.exp(-x*x);
+  const paper = getComputedStyle(canvas).getPropertyValue('--paper');
   const count = Math.ceil(h / 7);
   for (let i = 0; i <= count; i++) {
     const t = i / count;
     ctx.beginPath();
     for (let x = 0; x <= w + 3; x += 3) {
       const u = x/w + (mobile ? .096 : 0);
-      const y = .81 + .52*t
+      const y = .81 + .52*t + (mobile ? 0 : .065*hill((u-.29)/.19))
         - .49*hill((u-.92-.23*t)/.19)
         - .31*hill((u-.68+.16*t)/.117)*(1-t)
         - .27*hill((u-.96+.29*t)/.145)*Math.sin(t*Math.PI)
@@ -60,7 +62,7 @@ function drawLandscape() {
     }
     ctx.lineTo(w,h+1);
     ctx.lineTo(0,h+1);
-    ctx.fillStyle = '#101112';
+    ctx.fillStyle = paper;
     ctx.fill();
     ctx.strokeStyle = ink;
     ctx.lineWidth = .85;
@@ -68,3 +70,20 @@ function drawLandscape() {
   }
 }
 new ResizeObserver(drawLandscape).observe(canvas);
+
+const themeButton = document.querySelector('.theme');
+const root = document.documentElement;
+function updateThemeButton() {
+  const light = root.dataset.theme === 'light';
+  themeButton.setAttribute('aria-pressed', light);
+  themeButton.title = light ? 'Koyu temaya geç' : 'Açık temaya geç';
+}
+updateThemeButton();
+themeButton.onclick = () => {
+  root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+  updateThemeButton();
+  drawLandscape();
+  try {
+    localStorage.setItem('fiveinio-theme', root.dataset.theme);
+  } catch { /* Keep the selection for this page when storage is disabled. */ }
+};
